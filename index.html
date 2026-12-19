@@ -1,59 +1,21 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="SMART INVESTING — a multi-asset investment platform demo.">
-  <title>SMART INVESTING | Multi-Asset Platform</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SMART INVESTING — multi-asset investment platform demonstration."><title>SMART INVESTING | Multi-Asset Platform</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a>
-  <nav id="nav">
-    <a href="#markets">Markets</a><a href="#assets">Explore</a><a href="#how">How it works</a>
-  </nav>
-  <div class="top-actions"><button class="ghost" id="loginBtn">Log in</button><button class="primary" id="signupBtn">Get started</button><button class="menu" id="menuBtn">☰</button></div>
-</header>
-<main>
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow"><span class="pulse"></span> YOUR FINANCIAL JOURNEY, IN ONE PLACE</div>
-    <h1>Explore more.<br><em>Invest smarter.</em></h1>
-    <p>Discover multiple asset classes, understand your options and track a sample portfolio from one simple dashboard.</p>
-    <div class="hero-actions"><a class="primary button-link" href="#assets">Explore investments</a><a class="secondary button-link" href="#how">How it works <span>↗</span></a></div>
-    <div class="trust-line"><span>●</span> Educational demo · No real money or investments</div>
-  </div>
-  <div class="hero-panel">
-    <div class="panel-head"><span>PORTFOLIO OVERVIEW</span><span class="demo-pill">DEMO</span></div>
-    <div class="balance-label">Sample portfolio value</div>
-    <div class="balance">₹ 2,48,500<span>.00</span></div>
-    <div class="gain">Illustrative sample data only</div>
-    <div class="chart">
-      <svg viewBox="0 0 500 170" role="img" aria-label="Decorative sample portfolio chart"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".35"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><path d="M0 135 C35 120 50 130 78 108 S120 117 145 90 S190 108 220 75 S265 95 295 62 S340 75 370 45 S420 60 450 25 S480 35 500 12 L500 170 L0 170Z" fill="url(#fill)"/><path d="M0 135 C35 120 50 130 78 108 S120 117 145 90 S190 108 220 75 S265 95 295 62 S340 75 370 45 S420 60 450 25 S480 35 500 12" fill="none" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/></svg>
-    </div>
-    <div class="chart-foot"><span>Sample trend</span><span>Not actual market data</span></div>
-    <div class="mini-stats"><div><small>Asset categories</small><b>06</b></div><div><small>Transactions</small><b>Demo only</b></div><div><small>Account status</small><b class="green">Preview</b></div></div>
-  </div>
-</section>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><nav id="nav"><a href="#markets">Analytics</a><a href="#assets">Explore</a><a href="#how">How it works</a></nav><div class="top-actions"><button class="ghost" id="loginBtn">Log in</button><button class="primary" id="signupBtn">Get started</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div></header>
+<main id="home">
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR FINANCIAL JOURNEY, IN ONE PLACE</div><h1>Explore more.<br><em>Invest smarter.</em></h1><p>Discover multiple asset classes, understand your options and explore an illustrative portfolio analytics experience.</p><div class="hero-actions"><a class="primary button-link" href="#assets">Explore investments</a><a class="secondary button-link" href="#analytics">View analytics ↗</a></div><div class="trust-line"><span>●</span> Educational demo · No real money or investments</div></div>
+<div class="hero-panel"><div class="panel-head"><span>PORTFOLIO OVERVIEW</span><span class="demo-pill">SAMPLE</span></div><div class="balance-label">Illustrative portfolio value</div><div class="balance">₹ 2,48,500<span>.00</span></div><div class="gain">Fictional sample data · Not a return forecast</div><div class="chart"><canvas id="heroChart" aria-label="Illustrative sample portfolio trend"></canvas></div><div class="chart-foot"><span>Sample trend</span><span>Not actual market data</span></div><div class="mini-stats"><div><small>Asset categories</small><b>06</b></div><div><small>Transactions</small><b>Demo only</b></div><div><small>Account status</small><b class="green">Preview</b></div></div></div></section>
 <section class="ticker" id="markets"><span>MARKET SNAPSHOT</span><span>Live market data is not connected</span><span class="ticker-note">Illustrative interface preview</span></section>
-<section class="section" id="assets">
-  <div class="section-heading"><div><div class="eyebrow">DISCOVER OPPORTUNITIES</div><h2>Explore asset classes</h2></div><p>Learn how different investments work before making any financial decision.</p></div>
-  <div class="asset-grid">
-    <article class="asset-card"><div class="asset-icon violet">↗</div><h3>Stocks</h3><p>Learn about company shares and equity markets.</p><span>Explore equities →</span></article>
-    <article class="asset-card"><div class="asset-icon blue">▥</div><h3>Mutual funds & ETFs</h3><p>Understand pooled investments and diversified funds.</p><span>Explore funds →</span></article>
-    <article class="asset-card"><div class="asset-icon gold">◇</div><h3>Bonds</h3><p>Discover government and eligible corporate debt products.</p><span>Explore fixed income →</span></article>
-    <article class="asset-card"><div class="asset-icon orange">◉</div><h3>Gold</h3><p>Learn about different gold investment structures.</p><span>Explore gold →</span></article>
-    <article class="asset-card"><div class="asset-icon green">⌂</div><h3>Real estate</h3><p>Understand property-related investment products.</p><span>Explore property →</span></article>
-    <article class="asset-card"><div class="asset-icon pink">◎</div><h3>Other assets</h3><p>Explore additional categories as they become eligible.</p><span>Discover more →</span></article>
-  </div>
-</section>
-<section class="how section" id="how"><div class="section-heading"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>A clear path, step by step</h2></div><p>Any future investment journey will be completed through appropriately authorised providers.</p></div>
-  <div class="steps"><div><b>01</b><h3>Create your profile</h3><p>Account registration and identity checks through approved processes.</p></div><div><b>02</b><h3>Explore products</h3><p>Review product information, risks, costs and provider details.</p></div><div><b>03</b><h3>Track your portfolio</h3><p>Access holdings, statements and transaction records from your dashboard.</p></div></div>
-</section>
-<section class="notice"><div class="notice-icon">i</div><div><b>Demo platform — not accepting investments</b><p>This preview does not open accounts, accept deposits, execute investments or process withdrawals. Sample figures are fictional. Real services require the relevant legal approvals and authorised financial-provider partnerships in India.</p></div></section>
-</main>
-<footer><a class="brand" href="#"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><span>© 2026 SMART INVESTING · Demo experience</span><span>Risk disclosure · Privacy · Contact</span></footer>
-<div class="modal-backdrop" id="modal"><div class="modal"><button class="close" id="closeBtn">×</button><div class="eyebrow">PREVIEW ACCESS</div><h2 id="modalTitle">Coming soon</h2><p id="modalText">Customer accounts and real investment features are not enabled in this demonstration.</p><button class="primary" id="modalOk">Got it</button></div></div>
-<script src="script.js"></script>
-</body></html>
+<section class="section analytics" id="analytics"><div class="section-heading"><div><div class="eyebrow">VISUALISE THE NUMBERS</div><h2>Investment analytics</h2></div><p>Explore five interactive chart types. All displayed values are fictional demo data, not market quotes or investment recommendations.</p></div>
+<div class="charts-grid">
+<article class="chart-card wide"><div class="chart-card-head"><div><span class="chart-kicker">PORTFOLIO</span><h3>Portfolio performance</h3><p>Illustrative portfolio value over time</p></div><div class="range-tabs" id="rangeTabs"><button data-range="1M">1M</button><button data-range="6M">6M</button><button class="active" data-range="1Y">1Y</button><button data-range="5Y">5Y</button><button data-range="ALL">ALL</button></div></div><div class="chart-canvas line-canvas"><canvas id="performanceChart" aria-label="Sample portfolio performance line graph"></canvas></div><div class="chart-foot"><span>Sample value (₹)</span><span>Fictional history · not actual performance</span></div></article>
+<article class="chart-card"><div class="chart-card-head"><div><span class="chart-kicker">DIVERSIFICATION</span><h3>Asset allocation</h3><p>Example portfolio composition</p></div><span class="demo-pill">DEMO</span></div><div class="chart-canvas doughnut-canvas"><canvas id="allocationChart" aria-label="Sample asset allocation doughnut chart"></canvas></div><div class="legend" id="allocationLegend"></div></article>
+<article class="chart-card"><div class="chart-card-head"><div><span class="chart-kicker">COMPARISON</span><h3>Illustrative market index</h3><p>Example indexed movement (base 100)</p></div><select id="marketSelect" aria-label="Select sample market index"><option value="broad">Broad market</option><option value="large">Large-cap</option><option value="global">Global sample</option></select></div><div class="chart-canvas"><canvas id="marketChart" aria-label="Sample market index comparison bar chart"></canvas></div><div class="chart-foot"><span>Index points</span><span>Not live data</span></div></article>
+<article class="chart-card"><div class="chart-card-head"><div><span class="chart-kicker">CASH FLOW</span><h3>Monthly activity</h3><p>Example contributions and withdrawals</p></div><span class="demo-pill">DEMO</span></div><div class="chart-canvas"><canvas id="activityChart" aria-label="Sample monthly contribution and withdrawal bar chart"></canvas></div><div class="legend"><span><i class="dot purple"></i>Contributions</span><span><i class="dot blue"></i>Withdrawals</span></div></article>
+<article class="chart-card wide"><div class="chart-card-head"><div><span class="chart-kicker">RISK AWARENESS</span><h3>Portfolio concentration</h3><p>Example exposure by asset class — a visual aid, not a risk score</p></div><span class="demo-pill">DEMO</span></div><div class="risk-list" id="riskList"></div><div class="chart-foot"><span>Illustrative allocation share</span><span>Concentration alone does not measure risk</span></div></article>
+</div><div class="data-disclaimer">ⓘ <b>Data notice:</b> Every chart on this page uses invented sample figures for interface demonstration. No live market feed, customer account, portfolio, investment result or forecast is connected.</div></section>
+<section class="section" id="assets"><div class="section-heading"><div><div class="eyebrow">DISCOVER OPPORTUNITIES</div><h2>Explore asset classes</h2></div><p>Learn how different investments work before making any financial decision.</p></div><div class="asset-grid"><article class="asset-card"><div class="asset-icon violet">↗</div><h3>Stocks</h3><p>Learn about company shares and equity markets.</p><span>Explore equities →</span></article><article class="asset-card"><div class="asset-icon blue">▥</div><h3>Mutual funds & ETFs</h3><p>Understand pooled investments and diversified funds.</p><span>Explore funds →</span></article><article class="asset-card"><div class="asset-icon gold">◇</div><h3>Bonds</h3><p>Discover government and eligible corporate debt products.</p><span>Explore fixed income →</span></article><article class="asset-card"><div class="asset-icon orange">◉</div><h3>Gold</h3><p>Learn about different gold investment structures.</p><span>Explore gold →</span></article><article class="asset-card"><div class="asset-icon green">⌂</div><h3>Real estate</h3><p>Understand property-related investment products.</p><span>Explore property →</span></article><article class="asset-card"><div class="asset-icon pink">◎</div><h3>Other assets</h3><p>Explore additional categories as they become eligible.</p><span>Discover more →</span></article></div></section>
+<section class="how section" id="how"><div class="section-heading"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>A clear path, step by step</h2></div><p>Any future investment journey will be completed through appropriately authorised providers.</p></div><div class="steps"><div><b>01</b><h3>Create your profile</h3><p>Account registration and identity checks through approved processes.</p></div><div><b>02</b><h3>Explore products</h3><p>Review product information, risks, costs and provider details.</p></div><div><b>03</b><h3>Track your portfolio</h3><p>Access holdings, statements and transaction records from your dashboard.</p></div></div></section>
+<section class="notice"><div class="notice-icon">i</div><div><b>Demo platform — not accepting investments</b><p>This preview does not open accounts, accept deposits, execute investments or process withdrawals. Sample figures are fictional. Real services require the relevant legal approvals and authorised financial-provider partnerships in India.</p></div></section></main>
+<footer><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><span>© 2026 SMART INVESTING · Demo experience</span><span>Risk disclosure · Privacy · Contact</span></footer>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="close" id="closeBtn">×</button><div class="eyebrow">PREVIEW ACCESS</div><h2 id="modalTitle">Coming soon</h2><p id="modalText">Customer accounts and real investment features are not enabled in this demonstration.</p><button class="primary" id="modalOk">Got it</button></div></div><script src="script.js"></script></body></html>
