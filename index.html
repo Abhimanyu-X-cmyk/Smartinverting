@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SMART INVESTING — multi-asset investment platform demonstration."><title>SMART INVESTING | Multi-Asset Platform</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><nav id="nav"><a href="#markets">Analytics</a><a href="#assets">Explore</a><a href="#how">How it works</a></nav><div class="top-actions"><button class="ghost" id="loginBtn">Log in</button><button class="primary" id="signupBtn">Get started</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div></header>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><nav id="nav"><a href="#markets">Analytics</a><a href="#assets">Explore</a><a href="#how">How it works</a><a href="#withdrawals">Withdrawals</a></nav><div class="top-actions"><button class="ghost" id="loginBtn">Log in</button><button class="primary" id="signupBtn">Get started</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div></header>
 <main id="home">
 <section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR FINANCIAL JOURNEY, IN ONE PLACE</div><h1>Explore more.<br><em>Invest smarter.</em></h1><p>Discover multiple asset classes, understand your options and explore an illustrative portfolio analytics experience.</p><div class="hero-actions"><a class="primary button-link" href="#assets">Explore investments</a><a class="secondary button-link" href="#analytics">View analytics ↗</a></div><div class="trust-line"><span>●</span> Educational demo · No real money or investments</div></div>
 <div class="hero-panel"><div class="panel-head"><span>PORTFOLIO OVERVIEW</span><span class="demo-pill">SAMPLE</span></div><div class="balance-label">Illustrative portfolio value</div><div class="balance">₹ 2,48,500<span>.00</span></div><div class="gain">Fictional sample data · Not a return forecast</div><div class="chart"><canvas id="heroChart" aria-label="Illustrative sample portfolio trend"></canvas></div><div class="chart-foot"><span>Sample trend</span><span>Not actual market data</span></div><div class="mini-stats"><div><small>Asset categories</small><b>06</b></div><div><small>Transactions</small><b>Demo only</b></div><div><small>Account status</small><b class="green">Preview</b></div></div></div></section>
@@ -15,7 +15,45 @@
 <article class="chart-card wide"><div class="chart-card-head"><div><span class="chart-kicker">RISK AWARENESS</span><h3>Portfolio concentration</h3><p>Example exposure by asset class — a visual aid, not a risk score</p></div><span class="demo-pill">DEMO</span></div><div class="risk-list" id="riskList"></div><div class="chart-foot"><span>Illustrative allocation share</span><span>Concentration alone does not measure risk</span></div></article>
 </div><div class="data-disclaimer">ⓘ <b>Data notice:</b> Every chart on this page uses invented sample figures for interface demonstration. No live market feed, customer account, portfolio, investment result or forecast is connected.</div></section>
 <section class="section" id="assets"><div class="section-heading"><div><div class="eyebrow">DISCOVER OPPORTUNITIES</div><h2>Explore asset classes</h2></div><p>Learn how different investments work before making any financial decision.</p></div><div class="asset-grid"><article class="asset-card"><div class="asset-icon violet">↗</div><h3>Stocks</h3><p>Learn about company shares and equity markets.</p><span>Explore equities →</span></article><article class="asset-card"><div class="asset-icon blue">▥</div><h3>Mutual funds & ETFs</h3><p>Understand pooled investments and diversified funds.</p><span>Explore funds →</span></article><article class="asset-card"><div class="asset-icon gold">◇</div><h3>Bonds</h3><p>Discover government and eligible corporate debt products.</p><span>Explore fixed income →</span></article><article class="asset-card"><div class="asset-icon orange">◉</div><h3>Gold</h3><p>Learn about different gold investment structures.</p><span>Explore gold →</span></article><article class="asset-card"><div class="asset-icon green">⌂</div><h3>Real estate</h3><p>Understand property-related investment products.</p><span>Explore property →</span></article><article class="asset-card"><div class="asset-icon pink">◎</div><h3>Other assets</h3><p>Explore additional categories as they become eligible.</p><span>Discover more →</span></article></div></section>
+
+<section class="section withdrawal-section" id="withdrawals">
+  <div class="section-heading">
+    <div><div class="eyebrow">ACCOUNT EXPERIENCE PREVIEW</div><h2>Withdrawal dashboard</h2></div>
+    <p>Preview how cash availability and eligible redemption information could be presented in one place.</p>
+  </div>
+  <div class="withdrawal-layout">
+    <article class="withdrawal-card">
+      <div class="withdrawal-card-head"><div><span class="chart-kicker">DEMO WALLET</span><h3>Available overview</h3></div><span class="demo-pill">FICTIONAL</span></div>
+      <div class="withdrawal-balance-grid">
+        <div><small>Available cash</small><strong>₹25,000.00</strong><span>Sample balance</span></div>
+        <div><small>Eligible redemptions</small><strong>₹12,500.00</strong><span>Sample amount</span></div>
+      </div>
+      <div class="withdrawal-total"><span>Illustrative combined total</span><b>₹37,500.00</b></div>
+      <p class="withdrawal-note">These figures are invented for this interface preview. They are not customer funds, holdings or redeemable balances.</p>
+    </article>
+    <article class="withdrawal-card withdrawal-form-card">
+      <div class="withdrawal-card-head"><div><span class="chart-kicker">SIMULATED REQUEST</span><h3>Try a demo withdrawal</h3></div><span class="demo-pill">NO TRANSFER</span></div>
+      <label class="field-label" for="withdrawSource">Withdrawal source</label>
+      <select id="withdrawSource">
+        <option value="cash">Available cash — sample ₹25,000</option>
+        <option value="redemption">Eligible redemption — sample ₹12,500</option>
+        <option value="combined">Combined overview — sample ₹37,500</option>
+      </select>
+      <label class="field-label" for="withdrawAmount">Amount (₹)</label>
+      <input id="withdrawAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter a demo amount">
+      <div class="withdrawal-estimate"><span>Sample processing fee</span><b>₹0.00</b><span>Settlement</span><b>Not applicable in demo</b></div>
+      <button class="primary withdraw-submit" id="withdrawSubmit">Preview demo request</button>
+      <p class="withdrawal-note">Do not enter bank details or real personal information. This button only adds a fictional entry to the on-page demo history.</p>
+      <p class="withdraw-error" id="withdrawError" role="alert" aria-live="polite"></p>
+    </article>
+  </div>
+  <article class="withdrawal-card history-card">
+    <div class="withdrawal-card-head"><div><span class="chart-kicker">ACTIVITY</span><h3>Demo withdrawal history</h3></div><span class="demo-pill">SESSION ONLY</span></div>
+    <div class="history-table-wrap"><table class="history-table"><thead><tr><th>Reference</th><th>Source</th><th>Amount</th><th>Status</th></tr></thead><tbody id="withdrawHistory"><tr class="history-empty"><td colspan="4">No demo requests yet. Try the form above to create a sample entry.</td></tr></tbody></table></div>
+  </article>
+</section>
+
 <section class="how section" id="how"><div class="section-heading"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>A clear path, step by step</h2></div><p>Any future investment journey will be completed through appropriately authorised providers.</p></div><div class="steps"><div><b>01</b><h3>Create your profile</h3><p>Account registration and identity checks through approved processes.</p></div><div><b>02</b><h3>Explore products</h3><p>Review product information, risks, costs and provider details.</p></div><div><b>03</b><h3>Track your portfolio</h3><p>Access holdings, statements and transaction records from your dashboard.</p></div></div></section>
-<section class="notice"><div class="notice-icon">i</div><div><b>Demo platform — not accepting investments</b><p>This preview does not open accounts, accept deposits, execute investments or process withdrawals. Sample figures are fictional. Real services require the relevant legal approvals and authorised financial-provider partnerships in India.</p></div></section></main>
+<section class="notice"><div class="notice-icon">i</div><div><b>Demo platform — not accepting investments</b><p>This preview does not open accounts, accept deposits, execute investments or process real withdrawals. The withdrawal panel is a fictional interface simulation only. Sample figures are fictional. Real services require the relevant legal approvals and authorised financial-provider partnerships in India.</p></div></section></main>
 <footer><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><span>© 2026 SMART INVESTING · Demo experience</span><span>Risk disclosure · Privacy · Contact</span></footer>
 <div class="modal-backdrop" id="modal"><div class="modal"><button class="close" id="closeBtn">×</button><div class="eyebrow">PREVIEW ACCESS</div><h2 id="modalTitle">Coming soon</h2><p id="modalText">Customer accounts and real investment features are not enabled in this demonstration.</p><button class="primary" id="modalOk">Got it</button></div></div><script src="script.js"></script></body></html>
