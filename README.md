@@ -1,20 +1,17 @@
-# SMART INVESTING — Phase 1
+# SMART INVESTING — India demo website
 
-A responsive, customer-facing educational investment website concept.
+This is a front-end demonstration only. It does not accept money, create real customer accounts, execute investments, or process withdrawals. All portfolio figures are fictional.
 
 ## Files
-- `index.html` — homepage content and sections
-- `styles.css` — responsive dark fintech design
-- `script.js` — mobile navigation, hypothetical calculator and currency selector
+- `index.html` — page structure
+- `styles.css` — responsive styling
+- `script.js` — menu and demo modal interactions
 
-## Run locally
-Open `index.html` in a browser. For best results, use a simple local web server or deploy the folder to Vercel.
+## Deploy on Vercel
+1. Extract this ZIP.
+2. Open the `smart-investing-india-demo` folder.
+3. Upload/deploy the contents so `index.html`, `styles.css`, and `script.js` are at the deployment root.
+4. The homepage file must be named exactly `index.html`.
 
-## Deploy to Vercel
-1. Create a GitHub repository.
-2. Upload these three files to the repository root.
-3. Import the repository into Vercel.
-4. Use the default settings for a static site and deploy.
-
-## Important
-This is an educational website prototype. It does not accept deposits, process withdrawals, execute trades, provide personalized recommendations, or promise returns. The calculator is hypothetical and does not predict performance. Currency rates are requested from the public ExchangeRate-API endpoint and may be delayed or unavailable. Check the provider's current terms and availability before production use. Add appropriate legal review, privacy policy, terms and regulatory approvals before launching any real financial service.
+## Before any real-money launch
+Obtain India-specific legal advice and determine the required SEBI/RBI/FIU-IND and other obligations for each product and activity. Work only with appropriately authorised financial institutions and providers. Do not collect or custody customer funds through this demo.
