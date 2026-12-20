@@ -1,17 +1,17 @@
-# SMART INVESTING — India demo website
+# SMART INVESTING — Phase 2 website prototype
 
-Responsive front-end prototype with five interactive charts. All chart figures are invented sample data. No live market data, customer accounts, deposits, investment orders or withdrawals are connected.
+Responsive multi-asset investment marketplace interface with India and global market discovery, individual/business account previews, five illustrative analytics charts, and a simulated withdrawal panel.
 
 ## Files
-- `index.html` — website structure
-- `styles.css` — responsive dark fintech styling
-- `script.js` — navigation, demo modals and interactive charts
+- `index.html` — page structure and sections
+- `styles.css` — responsive dark fintech design
+- `script.js` — chart rendering, sample market search/filter, preview modals and simulated withdrawal history
+
+## Important data and safety notice
+All instrument names, prices, changes, portfolio balances, chart series and transaction examples are fictional demo data. There is no live market feed, account registration, KYC, customer database, payment processing, investment execution, custody or real withdrawal service. Do not collect personal, identity, company, banking or financial information in this prototype.
 
 ## Deploy on Vercel
-Extract the ZIP and deploy the contents of this folder, with `index.html`, `styles.css` and `script.js` at the deployment root.
+Deploy the contents of this folder with `index.html`, `styles.css` and `script.js` at the deployment root.
 
-## Before real-money functionality
-Obtain India-specific legal and regulatory advice, secure all applicable registrations and agreements, and integrate only appropriately authorised providers. Do not collect or custody customer funds through this demo.
-
-
-Withdrawal dashboard: the `Withdrawals` section is a front-end-only simulation with fictional balances and session-only demo history. It does not collect bank details, store customer data, call a payment API, or transfer funds. Do not use it for real transactions.
+## Before any real financial service
+The adult-led business must obtain India-specific legal and regulatory advice, establish the appropriate entity and applicable registrations/permissions, and contract with authorised financial and payment providers. International availability must be reviewed separately for every target country. This prototype is not legal or financial advice.
