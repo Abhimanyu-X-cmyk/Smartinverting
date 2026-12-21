@@ -1,131 +1,120 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SMART INVESTING — multi-asset investment platform demonstration."><title>SMART INVESTING | Multi-Asset Platform</title><link rel="stylesheet" href="styles.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SMARTINVERTING — Trading Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><nav id="nav"><a href="#india-markets">India</a><a href="#global-markets">Global</a><a href="#analytics">Analytics</a><a href="#watchlists">Watchlists</a><a href="#news-centre">News</a><a href="#account-centre">Accounts</a><a href="#admin-preview">Admin</a></nav><div class="top-actions"><button class="ghost" id="loginBtn">Log in</button><button class="primary" id="signupBtn">Get started</button><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div></header>
-<main id="home">
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> YOUR FINANCIAL JOURNEY, IN ONE PLACE</div><h1>Explore more.<br><em>Invest smarter.</em></h1><p>Discover multiple asset classes, understand your options and explore an illustrative portfolio analytics experience.</p><div class="hero-actions"><a class="primary button-link" href="#assets">Explore investments</a><a class="secondary button-link" href="#analytics">View analytics ↗</a></div><div class="trust-line"><span>●</span> Educational demo · No real money or investments</div></div>
-<div class="hero-panel"><div class="panel-head"><span>PORTFOLIO OVERVIEW</span><span class="demo-pill">SAMPLE</span></div><div class="balance-label">Illustrative portfolio value</div><div class="balance">₹ 2,48,500<span>.00</span></div><div class="gain">Fictional sample data · Not a return forecast</div><div class="chart"><canvas id="heroChart" aria-label="Illustrative sample portfolio trend"></canvas></div><div class="chart-foot"><span>Sample trend</span><span>Not actual market data</span></div><div class="mini-stats"><div><small>Asset categories</small><b>06</b></div><div><small>Transactions</small><b>Demo only</b></div><div><small>Account status</small><b class="green">Preview</b></div></div></div></section>
-<section class="ticker" id="markets"><span>MARKET SNAPSHOT</span><span>Live market data is not connected</span><span class="ticker-note">Illustrative interface preview</span></section>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>SMART<span class="brand-light">INVERTING</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="markets">⌁ <span>Markets</span></button>
+        <button class="nav-item" data-page="watchlist">☆ <span>Watchlist</span></button>
+        <button class="nav-item" data-page="portfolio">▤ <span>Portfolio</span></button>
+        <button class="nav-item" data-page="orders">⇄ <span>Orders</span></button>
+        <button class="nav-item" data-page="funds">◈ <span>Funds</span></button>
+      </nav>
+      <div class="side-label">DISCOVER</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-page="mutual">◫ <span>Mutual funds</span></button>
+        <button class="nav-item" data-page="learn">ⓘ <span>Learn</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="demo-dot"></span> Simulation mode active</div>
+    </aside>
 
-<section class="market-hub section" id="india-markets">
-  <div class="section-heading"><div><div class="eyebrow">INDIA MARKETPLACE</div><h2>Indian markets</h2></div><p>Explore sample listings across Indian market categories. Prices and movements below are fictional interface data, not live quotes.</p></div>
-  <div class="market-toolbar"><label class="market-search"><span>⌕</span><input id="marketSearch" type="search" placeholder="Search sample instruments or symbols" aria-label="Search sample instruments"></label><select id="marketCategory" aria-label="Filter market category"><option value="all">All categories</option><option value="equity">Equities</option><option value="etf">ETFs</option><option value="bond">Bonds</option><option value="gold">Gold</option></select></div>
-  <div class="market-table-wrap"><table class="market-table"><thead><tr><th>Instrument</th><th>Category</th><th>Illustrative price</th><th>Sample change</th><th></th></tr></thead><tbody id="indiaMarketRows"></tbody></table></div>
-  <div class="market-disclaimer">Sample instrument names and values are for interface testing only. They are not current market prices, recommendations or offers.</div>
-</section>
-<section class="market-hub section global-hub" id="global-markets">
-  <div class="section-heading"><div><div class="eyebrow">SMART INVESTING GLOBAL</div><h2>Explore global markets</h2></div><p>One discovery experience for international markets, with regional access subject to local laws and authorised provider coverage.</p></div>
-  <div class="region-grid">
-    <article class="region-card"><span class="region-flag">🇺🇸</span><div><h3>United States</h3><p>US equities · ETFs · Indices</p></div><span class="region-status">Market discovery</span></article>
-    <article class="region-card"><span class="region-flag">🇬🇧</span><div><h3>United Kingdom</h3><p>UK equities · ETFs · Indices</p></div><span class="region-status">Market discovery</span></article>
-    <article class="region-card"><span class="region-flag">🇪🇺</span><div><h3>Europe</h3><p>European exchanges · ETFs</p></div><span class="region-status">Market discovery</span></article>
-    <article class="region-card"><span class="region-flag">🇯🇵</span><div><h3>Japan</h3><p>Japanese equities · Indices</p></div><span class="region-status">Market discovery</span></article>
-    <article class="region-card"><span class="region-flag">🇭🇰</span><div><h3>Hong Kong</h3><p>Hong Kong equities · Indices</p></div><span class="region-status">Market discovery</span></article>
-    <article class="region-card"><span class="region-flag">🌏</span><div><h3>More regions</h3><p>Canada, Australia and Asia-Pacific</p></div><span class="region-status">Planned coverage</span></article>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="market-status"><span class="live-dot"></span> MARKET OVERVIEW <span class="muted">· Illustrative data</span></div>
+        <div class="top-actions">
+          <button class="icon-btn" title="Notifications">♧</button>
+          <button class="profile-btn" id="profileBtn"><span class="avatar">U</span><span>My Account</span>⌄</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">MONDAY, MARKET SNAPSHOT</p><h1>Good evening<span class="accent">.</span></h1><p class="muted">Your market overview at a glance.</p></div><span class="mode-pill">DEMO ACCOUNT</span></div>
+        <div class="notice"><b>Simulation only</b><span>Prices, balances, orders and returns on this website are fictional examples. No real trades or money movement occur.</span></div>
+        <div class="index-grid">
+          <article class="index-card"><span>NIFTY 50</span><strong>24,850.25</strong><small class="positive">▲ 0.72% <i>+177.80</i></small><div class="spark" data-values="12,16,14,20,18,25,22,29,28,34"></div></article>
+          <article class="index-card"><span>SENSEX</span><strong>81,420.60</strong><small class="positive">▲ 0.64% <i>+518.20</i></small><div class="spark" data-values="10,13,12,17,16,21,20,25,23,30"></div></article>
+          <article class="index-card"><span>NIFTY BANK</span><strong>52,180.40</strong><small class="negative">▼ 0.18% <i>-94.30</i></small><div class="spark down" data-values="30,27,29,23,25,20,22,17,19,14"></div></article>
+          <article class="index-card"><span>NASDAQ 100</span><strong>19,820.15</strong><small class="positive">▲ 1.08% <i>+211.40</i></small><div class="spark" data-values="8,12,11,18,16,22,20,27,25,34"></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><p class="eyebrow">PORTFOLIO VALUE</p><h2 id="portfolioValue">₹1,25,000.00</h2><small class="positive" id="portfolioChange">+₹4,280.00 (3.54%)</small></div><select id="chartRange"><option>1W</option><option>1M</option><option>3M</option><option>1Y</option><option>ALL</option></select></div>
+            <canvas id="mainChart" height="240"></canvas>
+            <div class="chart-legend"><span><i></i> Portfolio value</span><span class="muted">Illustrative performance</span></div>
+          </article>
+          <article class="panel movers-panel"><div class="panel-head"><div><p class="eyebrow">MARKET MOVERS</p><h2>Top instruments</h2></div><button class="text-btn" data-goto="markets">View all →</button></div><div id="movers"></div></article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR HOLDINGS</p><h2>Portfolio snapshot</h2></div><button class="text-btn" data-goto="portfolio">View portfolio →</button></div><div id="holdingPreview"></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>Explore markets</h2></div></div><div class="quick-grid"><button data-goto="markets"><b>↗</b><span>Stocks</span></button><button data-goto="mutual"><b>◫</b><span>Mutual funds</span></button><button data-goto="watchlist"><b>☆</b><span>Watchlist</span></button><button data-goto="orders"><b>⇄</b><span>Orders</span></button></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-markets">
+        <div class="page-title"><div><p class="eyebrow">EXPLORE</p><h1>Markets</h1><p class="muted">Browse illustrative instruments and open their detail view.</p></div></div>
+        <div class="toolbar"><div class="searchbox">⌕ <input id="marketSearch" placeholder="Search stocks, ETFs or symbols"></div><select id="marketFilter"><option value="All">All instruments</option><option>Stocks</option><option>ETF</option><option>Index</option></select></div>
+        <div class="market-layout"><div class="panel table-panel"><div class="table-head"><span>INSTRUMENT</span><span>PRICE</span><span>CHANGE</span><span>TYPE</span></div><div id="marketRows"></div></div><aside class="panel detail-panel" id="instrumentDetail"><div class="empty-state">Select an instrument to view details.</div></aside></div>
+      </section>
+
+      <section class="page" id="page-watchlist">
+        <div class="page-title"><div><p class="eyebrow">YOUR SHORTLIST</p><h1>Watchlist</h1><p class="muted">Keep track of instruments you follow.</p></div><button class="primary-btn" id="addWatch">＋ Add instrument</button></div>
+        <div class="panel table-panel"><div class="table-head"><span>INSTRUMENT</span><span>PRICE</span><span>CHANGE</span><span>ACTION</span></div><div id="watchRows"></div></div>
+      </section>
+
+      <section class="page" id="page-portfolio">
+        <div class="page-title"><div><p class="eyebrow">INVESTMENTS</p><h1>Portfolio</h1><p class="muted">A simulated view of your holdings and performance.</p></div></div>
+        <div class="summary-cards"><div class="panel"><small>INVESTED VALUE</small><h2 id="investedValue">₹1,20,720</h2></div><div class="panel"><small>CURRENT VALUE</small><h2 id="currentValue">₹1,25,000</h2></div><div class="panel"><small>TOTAL RETURNS</small><h2 class="positive">+₹4,280</h2></div></div>
+        <div class="panel table-panel"><div class="table-head"><span>HOLDING</span><span>QTY</span><span>AVG. PRICE</span><span>CURRENT VALUE</span></div><div id="holdingRows"></div></div>
+      </section>
+
+      <section class="page" id="page-orders">
+        <div class="page-title"><div><p class="eyebrow">ACTIVITY</p><h1>Orders</h1><p class="muted">Orders placed in this local simulation.</p></div></div>
+        <div class="panel table-panel"><div class="table-head order-head"><span>TIME</span><span>INSTRUMENT</span><span>TYPE</span><span>QTY</span><span>STATUS</span></div><div id="orderRows"></div><div class="empty-state" id="noOrders">No simulated orders yet. Open an instrument and try a demo order.</div></div>
+      </section>
+
+      <section class="page" id="page-funds">
+        <div class="page-title"><div><p class="eyebrow">ACCOUNT BALANCE</p><h1>Funds</h1><p class="muted">Demo balance only. No deposits or withdrawals are available.</p></div></div>
+        <div class="funds-card"><small>AVAILABLE DEMO BALANCE</small><h2 id="fundBalance">₹50,000.00</h2><span>Simulation credits · Not real money</span></div>
+        <div class="panel"><h2>Funds activity</h2><p class="muted">This prototype does not connect to banks, payment gateways or wallets.</p></div>
+      </section>
+
+      <section class="page" id="page-mutual">
+        <div class="page-title"><div><p class="eyebrow">DISCOVER</p><h1>Mutual funds</h1><p class="muted">Sample categories for future fund discovery features.</p></div></div>
+        <div class="fund-grid"><article class="panel"><span class="fund-icon">▥</span><h2>Index funds</h2><p class="muted">Funds designed to track a market index.</p><small>Educational preview</small></article><article class="panel"><span class="fund-icon">◈</span><h2>Debt funds</h2><p class="muted">Funds that primarily invest in fixed-income instruments.</p><small>Educational preview</small></article><article class="panel"><span class="fund-icon">✳</span><h2>Hybrid funds</h2><p class="muted">Funds combining equity and debt exposure.</p><small>Educational preview</small></article></div>
+      </section>
+
+      <section class="page" id="page-learn">
+        <div class="page-title"><div><p class="eyebrow">KNOWLEDGE CENTRE</p><h1>Learn</h1><p class="muted">Understand markets before making financial decisions.</p></div></div>
+        <div class="learn-grid"><article class="panel"><h2>What is a stock?</h2><p>A stock represents a share of ownership in a company. Its market price can move up or down.</p></article><article class="panel"><h2>What is an ETF?</h2><p>An exchange-traded fund is a pooled investment product traded on an exchange.</p></article><article class="panel"><h2>Understand risk</h2><p>Investments can lose value. Past performance does not guarantee future results.</p></article></div>
+      </section>
+
+      <footer>© 2026 SMARTINVERTING <span>Independent demo platform · Not a broker or exchange</span></footer>
+    </main>
   </div>
-  <div class="global-note"><b>Global access note</b><span>Displaying international market information does not mean investment products are available to every customer. Product access must be checked against the customer's country and the provider's permissions.</span></div>
-</section>
 
-<section class="section feature-section" id="stock-research">
-  <div class="section-heading"><div><div class="eyebrow">INSTRUMENT RESEARCH</div><h2>Stock and asset details</h2></div><p>Explore an instrument profile, illustrative price history, key information and risk notes. All figures below are demonstration data.</p></div>
-  <div class="research-layout">
-    <article class="feature-card research-main"><div class="research-top"><div><span class="chart-kicker">SAMPLE INSTRUMENT PROFILE</span><h3 id="detailName">Sample Technology Co.</h3><p id="detailSymbol">SAMPLE-TECH · Illustrative equity</p></div><span class="demo-pill">SAMPLE DATA</span></div>
-      <div class="research-price"><strong id="detailPrice">₹1,245.00</strong><span id="detailChange" class="market-change up">+1.24%</span></div>
-      <div class="detail-chart"><canvas id="detailChart" aria-label="Illustrative instrument price chart"></canvas></div>
-      <div class="detail-stats"><div><small>Market</small><b id="detailMarket">India · Demo</b></div><div><small>Category</small><b id="detailCategory">Equity</b></div><div><small>Data status</small><b>Fictional</b></div></div>
-      <p class="feature-note" id="detailDescription">This is a fictional instrument used to demonstrate the stock-details layout. It is not a real security or an investment recommendation.</p>
-    </article>
-    <article class="feature-card provider-card"><span class="chart-kicker">DATA CONNECTION</span><h3>Market data provider</h3><p>Live prices require a contracted data provider and the necessary exchange permissions. This prototype is not connected to a live feed.</p><div class="provider-status"><span class="status-dot"></span><b>Provider not connected</b></div><button class="secondary" id="providerInfoBtn">View integration requirements</button></article>
+  <div class="modal-backdrop" id="tradeModal">
+    <div class="trade-modal">
+      <button class="modal-close" id="closeTrade">×</button>
+      <p class="eyebrow">SIMULATED ORDER</p><h2 id="tradeTitle">Place a demo order</h2>
+      <div class="trade-side"><button class="side-choice buy selected" data-side="BUY">BUY</button><button class="side-choice sell" data-side="SELL">SELL</button></div>
+      <label>Quantity<input type="number" id="tradeQty" min="1" step="1" value="1"></label>
+      <label>Order type<select id="tradeType"><option>Market</option><option>Limit</option></select></label>
+      <div class="trade-estimate"><span>Estimated value</span><b id="tradeEstimate">₹0.00</b></div>
+      <p class="fine-print">This is a local simulation. It will not send an order to any exchange or move money.</p>
+      <button class="primary-btn full" id="confirmTrade">Place demo order</button>
+    </div>
   </div>
-</section>
-
-<section class="section feature-section" id="watchlists">
-  <div class="section-heading"><div><div class="eyebrow">PERSONAL MARKET TRACKING</div><h2>Advanced watchlists</h2></div><p>Create separate sample watchlists and add or remove fictional instruments. Changes remain in this browser session only.</p></div>
-  <div class="feature-card watchlist-card"><div class="watchlist-toolbar"><div class="watchlist-tabs" id="watchlistTabs"><button class="active" data-list="Core">Core</button><button data-list="Global">Global</button><button data-list="Research">Research</button></div><button class="secondary" id="newWatchlistBtn">＋ New watchlist</button></div><div class="watchlist-table-wrap"><table class="market-table"><thead><tr><th>Instrument</th><th>Symbol</th><th>Sample price</th><th>Sample move</th><th>Action</th></tr></thead><tbody id="watchlistRows"></tbody></table></div><p class="feature-note">Watchlists are temporary demo data and are not linked to a customer account.</p></div>
-</section>
-
-<section class="section feature-section news-section" id="news-centre">
-  <div class="section-heading"><div><div class="eyebrow">MARKET INFORMATION</div><h2>Market news centre</h2></div><p>Sample editorial cards demonstrate how Indian and global market news could be organised. These are not current news reports.</p></div>
-  <div class="news-controls"><input id="newsSearch" type="search" placeholder="Search sample headlines" aria-label="Search sample news"><select id="newsFilter" aria-label="Filter sample news"><option value="all">All regions</option><option value="india">India</option><option value="global">Global</option><option value="funds">Funds</option></select></div>
-  <div class="news-grid" id="newsGrid"></div>
-  <div class="feature-note">Editorial content in this preview is illustrative. A production news service needs reliable sources, licensing where applicable, timestamps and editorial review.</div>
-</section>
-
-<section class="section feature-section" id="comparison">
-  <div class="section-heading"><div><div class="eyebrow">SIDE-BY-SIDE RESEARCH</div><h2>Investment comparison</h2></div><p>Compare sample instruments using illustrative metrics. The comparison is educational and does not rank or recommend investments.</p></div>
-  <div class="feature-card compare-card"><div class="compare-selects"><label>First sample instrument<select id="compareOne"><option value="tech">Sample Technology Co.</option><option value="bank">Illustrative Banking Ltd.</option><option value="etf">India Broad Market ETF (Demo)</option><option value="bond">Sample Government Bond</option></select></label><label>Second sample instrument<select id="compareTwo"><option value="bank">Illustrative Banking Ltd.</option><option value="tech">Sample Technology Co.</option><option value="etf">India Broad Market ETF (Demo)</option><option value="bond">Sample Government Bond</option></select></label></div><div id="compareResults" class="compare-results"></div><p class="feature-note">Metrics are invented for interface testing and should not be used to make investment decisions.</p></div>
-</section>
-
-<section class="section feature-section" id="account-centre">
-  <div class="section-heading"><div><div class="eyebrow">CUSTOMER SETTINGS</div><h2>Account centre</h2></div><p>Preview profile, security and notification settings without collecting or storing personal information.</p></div>
-  <div class="account-centre-grid"><aside class="feature-card account-menu" id="accountMenu"><button class="active" data-panel="profile">Profile overview</button><button data-panel="security">Security settings</button><button data-panel="notifications">Notifications</button><button data-panel="preferences">Preferences</button></aside><article class="feature-card account-panel" id="accountPanel"></article></div>
-  <p class="feature-note">No login, password, identity, contact, company or banking information is requested or stored by this preview.</p>
-</section>
-
-<section class="section feature-section" id="admin-preview">
-  <div class="section-heading"><div><div class="eyebrow">PLATFORM OPERATIONS</div><h2>Admin portal preview</h2></div><p>A non-production operations workspace showing content controls, service status and audit concepts. No customer records or financial actions are available.</p></div>
-  <div class="admin-grid"><article class="feature-card admin-stat"><small>Market content items</small><strong>24</strong><span>Fictional demo count</span></article><article class="feature-card admin-stat"><small>News drafts</small><strong>08</strong><span>Fictional demo count</span></article><article class="feature-card admin-stat"><small>Provider connections</small><strong>0</strong><span>Not connected</span></article><article class="feature-card admin-stat"><small>System status</small><strong class="green">Preview</strong><span>No production services</span></article></div>
-  <div class="admin-actions"><article class="feature-card"><span class="chart-kicker">CONTENT MANAGEMENT</span><h3>Market and news content</h3><p>Preview content-management controls. Changes are not published to a live service.</p><button class="secondary admin-action" data-action="Market content editor">Open market content preview</button><button class="secondary admin-action" data-action="News editor">Open news editor preview</button></article><article class="feature-card"><span class="chart-kicker">OPERATIONS AND GOVERNANCE</span><h3>Service oversight</h3><p>Production systems need role-based access, approval workflows, audit trails, incident handling and security monitoring.</p><button class="secondary admin-action" data-action="Audit log">View sample audit log</button><button class="secondary admin-action" data-action="Provider health">View provider connection status</button></article></div>
-  <div class="feature-note">This is a public UI preview, not a secured admin console. Do not put real admin credentials or customer data here.</div>
-</section>
-
-<section class="section accounts-section" id="accounts">
-  <div class="section-heading"><div><div class="eyebrow">CUSTOMER EXPERIENCE</div><h2>One platform. Two account journeys.</h2></div><p>Separate experiences for individual investors and organisations, with permissions and onboarding designed around each customer type.</p></div>
-  <div class="account-grid">
-    <article class="account-card"><div class="account-symbol">♙</div><span class="chart-kicker">PERSONAL</span><h3>Individual account</h3><p>A personal workspace to explore markets, create watchlists and review an illustrative portfolio.</p><ul><li>Personal dashboard</li><li>Watchlists and market discovery</li><li>Portfolio and activity overview</li><li>Profile and security settings</li></ul><button class="secondary account-preview" data-account="Individual account">Preview individual experience</button></article>
-    <article class="account-card featured-account"><div class="account-symbol">▦</div><span class="chart-kicker">ORGANISATIONS</span><h3>Business account</h3><p>An organisation-focused workspace with team roles, reporting views and business profile controls.</p><ul><li>Organisation profile</li><li>Team roles and permissions concept</li><li>Business reporting dashboard</li><li>Support and account administration</li></ul><button class="primary account-preview" data-account="Business account">Preview business experience</button></article>
-  </div>
-  <div class="account-safety">Account previews are not registration or KYC services. No personal, identity, company or financial information is collected by this prototype.</div>
-</section>
-
-<section class="section analytics" id="analytics"><div class="section-heading"><div><div class="eyebrow">VISUALISE THE NUMBERS</div><h2>Investment analytics</h2></div><p>Explore five interactive chart types. All displayed values are fictional demo data, not market quotes or investment recommendations.</p></div>
-<div class="charts-grid">
-<article class="chart-card wide"><div class="chart-card-head"><div><span class="chart-kicker">PORTFOLIO</span><h3>Portfolio performance</h3><p>Illustrative portfolio value over time</p></div><div class="range-tabs" id="rangeTabs"><button data-range="1M">1M</button><button data-range="6M">6M</button><button class="active" data-range="1Y">1Y</button><button data-range="5Y">5Y</button><button data-range="ALL">ALL</button></div></div><div class="chart-canvas line-canvas"><canvas id="performanceChart" aria-label="Sample portfolio performance line graph"></canvas></div><div class="chart-foot"><span>Sample value (₹)</span><span>Fictional history · not actual performance</span></div></article>
-<article class="chart-card"><div class="chart-card-head"><div><span class="chart-kicker">DIVERSIFICATION</span><h3>Asset allocation</h3><p>Example portfolio composition</p></div><span class="demo-pill">DEMO</span></div><div class="chart-canvas doughnut-canvas"><canvas id="allocationChart" aria-label="Sample asset allocation doughnut chart"></canvas></div><div class="legend" id="allocationLegend"></div></article>
-<article class="chart-card"><div class="chart-card-head"><div><span class="chart-kicker">COMPARISON</span><h3>Illustrative market index</h3><p>Example indexed movement (base 100)</p></div><select id="marketSelect" aria-label="Select sample market index"><option value="broad">Broad market</option><option value="large">Large-cap</option><option value="global">Global sample</option></select></div><div class="chart-canvas"><canvas id="marketChart" aria-label="Sample market index comparison bar chart"></canvas></div><div class="chart-foot"><span>Index points</span><span>Not live data</span></div></article>
-<article class="chart-card"><div class="chart-card-head"><div><span class="chart-kicker">CASH FLOW</span><h3>Monthly activity</h3><p>Example contributions and withdrawals</p></div><span class="demo-pill">DEMO</span></div><div class="chart-canvas"><canvas id="activityChart" aria-label="Sample monthly contribution and withdrawal bar chart"></canvas></div><div class="legend"><span><i class="dot purple"></i>Contributions</span><span><i class="dot blue"></i>Withdrawals</span></div></article>
-<article class="chart-card wide"><div class="chart-card-head"><div><span class="chart-kicker">RISK AWARENESS</span><h3>Portfolio concentration</h3><p>Example exposure by asset class — a visual aid, not a risk score</p></div><span class="demo-pill">DEMO</span></div><div class="risk-list" id="riskList"></div><div class="chart-foot"><span>Illustrative allocation share</span><span>Concentration alone does not measure risk</span></div></article>
-</div><div class="data-disclaimer">ⓘ <b>Data notice:</b> Every chart on this page uses invented sample figures for interface demonstration. No live market feed, customer account, portfolio, investment result or forecast is connected.</div></section>
-<section class="section" id="assets"><div class="section-heading"><div><div class="eyebrow">DISCOVER OPPORTUNITIES</div><h2>Explore asset classes</h2></div><p>Learn how different investments work before making any financial decision.</p></div><div class="asset-grid"><article class="asset-card"><div class="asset-icon violet">↗</div><h3>Stocks</h3><p>Learn about company shares and equity markets.</p><span>Explore equities →</span></article><article class="asset-card"><div class="asset-icon blue">▥</div><h3>Mutual funds & ETFs</h3><p>Understand pooled investments and diversified funds.</p><span>Explore funds →</span></article><article class="asset-card"><div class="asset-icon gold">◇</div><h3>Bonds</h3><p>Discover government and eligible corporate debt products.</p><span>Explore fixed income →</span></article><article class="asset-card"><div class="asset-icon orange">◉</div><h3>Gold</h3><p>Learn about different gold investment structures.</p><span>Explore gold →</span></article><article class="asset-card"><div class="asset-icon green">⌂</div><h3>Real estate</h3><p>Understand property-related investment products.</p><span>Explore property →</span></article><article class="asset-card"><div class="asset-icon pink">◎</div><h3>Other assets</h3><p>Explore additional categories as they become eligible.</p><span>Discover more →</span></article></div></section>
-
-<section class="section withdrawal-section" id="withdrawals">
-  <div class="section-heading">
-    <div><div class="eyebrow">ACCOUNT EXPERIENCE PREVIEW</div><h2>Withdrawal dashboard</h2></div>
-    <p>Preview how cash availability and eligible redemption information could be presented in one place.</p>
-  </div>
-  <div class="withdrawal-layout">
-    <article class="withdrawal-card">
-      <div class="withdrawal-card-head"><div><span class="chart-kicker">DEMO WALLET</span><h3>Available overview</h3></div><span class="demo-pill">FICTIONAL</span></div>
-      <div class="withdrawal-balance-grid">
-        <div><small>Available cash</small><strong>₹25,000.00</strong><span>Sample balance</span></div>
-        <div><small>Eligible redemptions</small><strong>₹12,500.00</strong><span>Sample amount</span></div>
-      </div>
-      <div class="withdrawal-total"><span>Illustrative combined total</span><b>₹37,500.00</b></div>
-      <p class="withdrawal-note">These figures are invented for this interface preview. They are not customer funds, holdings or redeemable balances.</p>
-    </article>
-    <article class="withdrawal-card withdrawal-form-card">
-      <div class="withdrawal-card-head"><div><span class="chart-kicker">SIMULATED REQUEST</span><h3>Try a demo withdrawal</h3></div><span class="demo-pill">NO TRANSFER</span></div>
-      <label class="field-label" for="withdrawSource">Withdrawal source</label>
-      <select id="withdrawSource">
-        <option value="cash">Available cash — sample ₹25,000</option>
-        <option value="redemption">Eligible redemption — sample ₹12,500</option>
-        <option value="combined">Combined overview — sample ₹37,500</option>
-      </select>
-      <label class="field-label" for="withdrawAmount">Amount (₹)</label>
-      <input id="withdrawAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter a demo amount">
-      <div class="withdrawal-estimate"><span>Sample processing fee</span><b>₹0.00</b><span>Settlement</span><b>Not applicable in demo</b></div>
-      <button class="primary withdraw-submit" id="withdrawSubmit">Preview demo request</button>
-      <p class="withdrawal-note">Do not enter bank details or real personal information. This button only adds a fictional entry to the on-page demo history.</p>
-      <p class="withdraw-error" id="withdrawError" role="alert" aria-live="polite"></p>
-    </article>
-  </div>
-  <article class="withdrawal-card history-card">
-    <div class="withdrawal-card-head"><div><span class="chart-kicker">ACTIVITY</span><h3>Demo withdrawal history</h3></div><span class="demo-pill">SESSION ONLY</span></div>
-    <div class="history-table-wrap"><table class="history-table"><thead><tr><th>Reference</th><th>Source</th><th>Amount</th><th>Status</th></tr></thead><tbody id="withdrawHistory"><tr class="history-empty"><td colspan="4">No demo requests yet. Try the form above to create a sample entry.</td></tr></tbody></table></div>
-  </article>
-</section>
-
-<section class="how section" id="how"><div class="section-heading"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>A clear path, step by step</h2></div><p>Any future investment journey will be completed through appropriately authorised providers.</p></div><div class="steps"><div><b>01</b><h3>Create your profile</h3><p>Account registration and identity checks through approved processes.</p></div><div><b>02</b><h3>Explore products</h3><p>Review product information, risks, costs and provider details.</p></div><div><b>03</b><h3>Track your portfolio</h3><p>Access holdings, statements and transaction records from your dashboard.</p></div></div></section>
-<section class="notice"><div class="notice-icon">i</div><div><b>Demo platform — not accepting investments</b><p>This preview does not open accounts, accept deposits, execute investments or process real withdrawals. Market data and news are not live. Indian and global market listings are fictional sample data. The withdrawal panel is a fictional interface simulation only. Sample figures are fictional. Real services require the relevant legal approvals and authorised financial-provider partnerships in India.</p></div></section></main>
-<footer><a class="brand" href="#home"><span class="brand-mark">S</span><span>SMART <b>INVESTING</b></span></a><span>© 2026 SMART INVESTING · Demo experience</span><span>Risk disclosure · Privacy · Contact</span></footer>
-<div class="modal-backdrop" id="modal"><div class="modal"><button class="close" id="closeBtn">×</button><div class="eyebrow">PREVIEW ACCESS</div><h2 id="modalTitle">Coming soon</h2><p id="modalText">Customer accounts and real investment features are not enabled in this demonstration.</p><button class="primary" id="modalOk">Got it</button></div></div><script src="script.js"></script></body></html>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
