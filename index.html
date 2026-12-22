@@ -4,1028 +4,452 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b14">
-
-  <title>SMARTINVERTING | Smart Financial Dashboard</title>
-
-  <meta name="description"
-    content="SMARTINVERTING — A modern financial markets and portfolio dashboard.">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="SMARTINVESTING - Your investment dashboard.">
+  <title>SMARTINVESTING | Investment Platform</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-<div class="app-shell">
+<div class="app">
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
+    <a href="#" class="brand">
+      <span class="brand-icon">S</span>
+      <span>SMART<span class="brand-light">INVESTING</span></span>
+    </a>
 
-    <div class="brand">
-      <div class="brand-icon">S</div>
-      <div class="brand-text">
-        <h2>SMART<span>INVESTING</span></h2>
-        <small>FINANCIAL PLATFORM</small>
+    <div class="profile-mini">
+      <div class="avatar">SI</div>
+      <div>
+        <strong>Welcome</strong>
+        <small>Investment workspace</small>
       </div>
     </div>
 
-    <div class="sidebar-label">WORKSPACE</div>
+    <p class="nav-heading">WORKSPACE</p>
 
-    <nav class="side-nav">
+    <nav class="navigation">
+      <a href="#overview" class="nav-link active" data-page="overview">
+        <span>▦</span> Overview
+      </a>
+      <a href="#markets" class="nav-link" data-page="markets">
+        <span>⌁</span> Markets
+      </a>
+      <a href="#portfolio" class="nav-link" data-page="portfolio">
+        <span>◫</span> Portfolio
+      </a>
+      <a href="#watchlist" class="nav-link" data-page="watchlist">
+        <span>☆</span> Watchlist
+      </a>
+      <a href="#brokers" class="nav-link" data-page="brokers">
+        <span>⇄</span> Brokers
+      </a>
+      <a href="#transactions" class="nav-link" data-page="transactions">
+        <span>↔</span> Transactions
+      </a>
+    </nav>
 
-      <button class="nav-item active" data-page="overview">
-        <span class="nav-icon">▦</span>
-        <span>Overview</span>
-      </button>
+    <p class="nav-heading">ACCOUNT</p>
 
-      <button class="nav-item" data-page="markets">
-        <span class="nav-icon">◈</span>
-        <span>Markets</span>
-      </button>
-
-      <button class="nav-item" data-page="watchlist">
-        <span class="nav-icon">☆</span>
-        <span>Watchlist</span>
-      </button>
-
-      <button class="nav-item" data-page="portfolio">
-        <span class="nav-icon">▤</span>
-        <span>Portfolio</span>
-      </button>
-
-      <button class="nav-item" data-page="orders">
-        <span class="nav-icon">⇄</span>
-        <span>Orders</span>
-      </button>
-
-      <div class="sidebar-label">INVESTMENTS</div>
-
-      <button class="nav-item" data-page="funds">
-        <span class="nav-icon">◉</span>
-        <span>Funds</span>
-      </button>
-
-      <button class="nav-item" data-page="mutual-funds">
-        <span class="nav-icon">▧</span>
-        <span>Mutual Funds</span>
-      </button>
-
-      <button class="nav-item" data-page="learn">
-        <span class="nav-icon">◫</span>
-        <span>Learn</span>
-      </button>
-
+    <nav class="navigation">
+      <a href="#settings" class="nav-link" data-page="settings">
+        <span>⚙</span> Settings
+      </a>
+      <a href="#help" class="nav-link" data-page="help">
+        <span>?</span> Help Centre
+      </a>
     </nav>
 
     <div class="sidebar-bottom">
-
-      <div class="market-status">
-        <span class="status-dot"></span>
-        <div>
-          <strong>Market Dashboard</strong>
-          <small>Sample market data</small>
-        </div>
+      <div class="security-note">
+        <span>✦</span>
+        <strong>Secure workspace</strong>
+        <small>Provider connections require verification.</small>
       </div>
-
-      <div class="sidebar-footer">
-        <span>SMARTINVESTING</span>
-        <small>© 2026 All rights reserved</small>
-      </div>
-
+      <div class="sidebar-footer">SMARTINVESTING © 2026</div>
     </div>
-
   </aside>
 
-
   <!-- MAIN CONTENT -->
-  <main class="main-content">
+  <main class="main">
 
-    <!-- TOP HEADER -->
     <header class="topbar">
-
       <div class="topbar-left">
-
-        <button class="menu-toggle" id="menuToggle"
-          aria-label="Toggle navigation">☰</button>
-
+        <button class="menu-btn" id="menuBtn">☰</button>
         <div>
-          <p class="breadcrumb">Workspace / <span id="pageBreadcrumb">Overview</span></p>
-          <h1 id="pageTitle">Overview</h1>
+          <div class="breadcrumb">Workspace / <strong id="pageName">Overview</strong></div>
+          <small class="date-text" id="currentDate"></small>
         </div>
-
       </div>
 
       <div class="topbar-right">
-
-        <div class="market-indicator">
-          <span class="status-dot"></span>
-          <span>Market overview</span>
-        </div>
-
-        <button class="icon-button" id="notificationBtn"
-          aria-label="Notifications">♧</button>
-
-        <div class="profile-menu">
-          <div class="profile-avatar">SI</div>
-          <div class="profile-info">
-            <strong>My Account</strong>
-            <small>Demo profile</small>
-          </div>
-        </div>
-
+        <button class="icon-btn" id="notificationBtn">♧</button>
+        <div class="user-avatar">SI</div>
       </div>
-
     </header>
 
+    <!-- OVERVIEW PAGE -->
+    <section class="page active" id="overview">
 
-    <!-- DEMO NOTICE -->
-    <div class="notice-banner">
-      <span class="notice-icon">ⓘ</span>
-      <p>
-        <strong>Preview environment:</strong>
-        Figures and market information shown here are illustrative.
-        No real investments, deposits, withdrawals or trades are processed.
-      </p>
-    </div>
-
-
-    <!-- PAGE: OVERVIEW -->
-    <section class="page-section active" id="page-overview">
-
-      <div class="welcome-section">
+      <div class="welcome-row">
         <div>
-          <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
-          <h2>Welcome to <span>SMARTINVESTING.</span></h2>
-          <p class="welcome-description">
-            Explore markets, understand your portfolio and track financial information.
-          </p>
+          <p class="eyebrow">YOUR FINANCIAL WORKSPACE</p>
+          <h1>Investment <span>Overview</span></h1>
+          <p class="muted">Explore markets and monitor your portfolio.</p>
         </div>
-
-        <div class="date-display" id="currentDate">Dashboard</div>
+        <span class="status-pill">● Platform preview</span>
       </div>
 
+      <div class="notice-banner">
+        <span>ⓘ</span>
+        <div>
+          <strong>Illustrative market information</strong>
+          <p>Displayed figures are sample data, not live quotes or available customer funds.</p>
+        </div>
+      </div>
 
-      <!-- SUMMARY CARDS -->
       <div class="stats-grid">
-
-        <article class="stat-card primary-stat">
+        <article class="stat-card">
           <div class="stat-top">
-            <span>Sample Portfolio Value</span>
+            <span>Portfolio Value</span>
+            <span class="stat-icon">◫</span>
+          </div>
+          <h2>₹0.00</h2>
+          <small>Connect an authorised provider</small>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span>Available Balance</span>
             <span class="stat-icon">◈</span>
           </div>
-
-          <h2>₹12,45,800</h2>
-
-          <div class="stat-bottom">
-            <span class="neutral-text">Illustrative value</span>
-            <span class="stat-period">DEMO</span>
-          </div>
+          <h2>₹0.00</h2>
+          <small>No funds are held by this website</small>
         </article>
-
 
         <article class="stat-card">
           <div class="stat-top">
-            <span>Sample Investment</span>
+            <span>Active Investments</span>
             <span class="stat-icon">↗</span>
           </div>
-
-          <h2>₹10,00,000</h2>
-
-          <div class="stat-bottom">
-            <span class="neutral-text">Example amount</span>
-            <span class="stat-period">DEMO</span>
-          </div>
+          <h2>0</h2>
+          <small>Provider integration required</small>
         </article>
-
 
         <article class="stat-card">
           <div class="stat-top">
-            <span>Sample Returns</span>
-            <span class="stat-icon">⌁</span>
+            <span>Connected Brokers</span>
+            <span class="stat-icon">⇄</span>
           </div>
-
-          <h2>₹2,45,800</h2>
-
-          <div class="stat-bottom">
-            <span class="neutral-text">Illustrative return</span>
-            <span class="stat-period">DEMO</span>
-          </div>
+          <h2 id="brokerCount">0</h2>
+          <small>Verified connections only</small>
         </article>
-
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Watchlist Assets</span>
-            <span class="stat-icon">☆</span>
-          </div>
-
-          <h2 id="watchlistCount">05</h2>
-
-          <div class="stat-bottom">
-            <span class="neutral-text">Tracked assets</span>
-            <span class="stat-period">DEMO</span>
-          </div>
-        </article>
-
       </div>
 
-
-      <!-- CHART AND ALLOCATION -->
-      <div class="dashboard-grid">
-
-        <article class="panel performance-panel">
-
-          <div class="panel-heading">
-            <div>
-              <h3>Portfolio Performance</h3>
-              <p>Illustrative historical performance</p>
-            </div>
-
-            <select id="chartPeriod" class="period-select">
-              <option value="1W">1 Week</option>
-              <option value="1M" selected>1 Month</option>
-              <option value="3M">3 Months</option>
-              <option value="6M">6 Months</option>
-              <option value="1Y">1 Year</option>
-            </select>
-          </div>
-
-          <div class="chart-summary">
-            <div>
-              <h2>₹12,45,800</h2>
-              <span class="neutral-text">Illustrative portfolio value</span>
-            </div>
-            <span class="chart-tag">SAMPLE DATA</span>
-          </div>
-
-          <div class="chart-container">
-            <canvas id="performanceChart"></canvas>
-          </div>
-
-          <div class="chart-legend">
-            <span><i class="legend-dot purple"></i> Portfolio value</span>
-            <span>Illustrative data only</span>
-          </div>
-
-        </article>
-
-
-        <article class="panel allocation-panel">
-
-          <div class="panel-heading">
-            <div>
-              <h3>Asset Allocation</h3>
-              <p>Example portfolio distribution</p>
-            </div>
-
-            <span class="more-icon">•••</span>
-          </div>
-
-          <div class="allocation-chart">
-            <div class="donut-chart">
-              <div class="donut-center">
-                <strong>100%</strong>
-                <small>DEMO</small>
-              </div>
-            </div>
-          </div>
-
-          <div class="allocation-list">
-
-            <div class="allocation-item">
-              <span><i class="allocation-dot stocks"></i> Stocks</span>
-              <strong>40%</strong>
-            </div>
-
-            <div class="allocation-item">
-              <span><i class="allocation-dot mutual"></i> Mutual Funds</span>
-              <strong>30%</strong>
-            </div>
-
-            <div class="allocation-item">
-              <span><i class="allocation-dot gold"></i> Gold</span>
-              <strong>20%</strong>
-            </div>
-
-            <div class="allocation-item">
-              <span><i class="allocation-dot bonds"></i> Bonds</span>
-              <strong>10%</strong>
-            </div>
-
-          </div>
-
-        </article>
-
-      </div>
-
-
-      <!-- MARKET SNAPSHOT -->
       <div class="section-heading">
         <div>
-          <h3>Market Snapshot</h3>
-          <p>Example market indicators</p>
+          <h2>Market Watch</h2>
+          <p>Explore selected market instruments.</p>
         </div>
-
-        <button class="text-button" data-goto="markets">
-          Explore Markets →
-        </button>
+        <button class="text-btn" data-goto="markets">View markets →</button>
       </div>
 
-
-      <div class="market-cards">
-
-        <article class="market-card">
-          <div class="market-card-top">
-            <span>NIFTY 50</span>
-            <span class="market-symbol">🇮🇳</span>
-          </div>
-          <h3>24,850.50</h3>
-          <span class="neutral-text">Illustrative index value</span>
-        </article>
-
-        <article class="market-card">
-          <div class="market-card-top">
-            <span>SENSEX</span>
-            <span class="market-symbol">🇮🇳</span>
-          </div>
-          <h3>81,250.75</h3>
-          <span class="neutral-text">Illustrative index value</span>
-        </article>
-
-        <article class="market-card">
-          <div class="market-card-top">
-            <span>NASDAQ</span>
-            <span class="market-symbol">🇺🇸</span>
-          </div>
-          <h3>19,850.20</h3>
-          <span class="neutral-text">Illustrative index value</span>
-        </article>
-
-        <article class="market-card">
-          <div class="market-card-top">
-            <span>GOLD</span>
-            <span class="market-symbol">✦</span>
-          </div>
-          <h3>₹98,500</h3>
-          <span class="neutral-text">Illustrative price per 10g</span>
-        </article>
-
-      </div>
-
-
-      <!-- TOP MOVERS -->
-      <div class="section-heading">
-        <div>
-          <h3>Popular Assets</h3>
-          <p>Example instruments for exploring the markets</p>
-        </div>
-
-        <button class="text-button" data-goto="markets">
-          View All →
-        </button>
-      </div>
-
-
-      <div class="panel table-panel">
-
-        <div class="table-responsive">
-
-          <table class="data-table">
+      <div class="market-preview">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th>ASSET</th>
                 <th>TYPE</th>
-                <th>EXAMPLE PRICE</th>
-                <th>INDICATIVE CHANGE</th>
-                <th>STATUS</th>
+                <th>INDICATIVE VALUE</th>
+                <th>DATA STATUS</th>
               </tr>
             </thead>
-
-            <tbody id="topMoversTable">
-
-              <tr>
-                <td>
-                  <div class="asset-cell">
-                    <div class="asset-logo blue-logo">R</div>
-                    <div>
-                      <strong>Reliance Industries</strong>
-                      <small>RELIANCE</small>
-                    </div>
-                  </div>
-                </td>
-                <td>Stock</td>
-                <td>₹1,250.00</td>
-                <td class="neutral-text">Sample</td>
-                <td><span class="table-badge">Demo</span></td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="asset-cell">
-                    <div class="asset-logo green-logo">T</div>
-                    <div>
-                      <strong>Tata Consultancy</strong>
-                      <small>TCS</small>
-                    </div>
-                  </div>
-                </td>
-                <td>Stock</td>
-                <td>₹3,450.00</td>
-                <td class="neutral-text">Sample</td>
-                <td><span class="table-badge">Demo</span></td>
-              </tr>
-
-              <tr>
-                <td>
-                  <div class="asset-cell">
-                    <div class="asset-logo orange-logo">G</div>
-                    <div>
-                      <strong>Gold</strong>
-                      <small>GOLD</small>
-                    </div>
-                  </div>
-                </td>
-                <td>Commodity</td>
-                <td>₹98,500.00</td>
-                <td class="neutral-text">Sample</td>
-                <td><span class="table-badge">Demo</span></td>
-              </tr>
-
-            </tbody>
+            <tbody id="overviewMarkets"></tbody>
           </table>
-
         </div>
+      </div>
 
+      <div class="bottom-grid">
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Portfolio Activity</h2>
+              <p>Your recent account activity</p>
+            </div>
+          </div>
+          <div class="empty-state">
+            <span>◫</span>
+            <strong>No activity yet</strong>
+            <p>Verified provider activity will appear here when connected.</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Broker Connections</h2>
+              <p>Manage provider integrations</p>
+            </div>
+          </div>
+          <div class="empty-state">
+            <span>⇄</span>
+            <strong>No brokers connected</strong>
+            <p>Approved broker integrations will appear here.</p>
+            <button class="primary-btn" data-goto="brokers">Manage brokers</button>
+          </div>
+        </article>
       </div>
 
     </section>
 
    
-
-    <!-- PAGE: MARKETS -->
-    <section class="page-section" id="page-markets">
-
-      <div class="section-heading">
+    <!-- MARKETS PAGE -->
+    <section class="page" id="markets">
+      <div class="welcome-row">
         <div>
-          <h3>Explore Financial Markets</h3>
-          <p>Browse different asset categories and instruments.</p>
+          <p class="eyebrow">EXPLORE ASSETS</p>
+          <h1>Global <span>Markets</span></h1>
+          <p class="muted">Browse different investment categories.</p>
         </div>
       </div>
 
-      <div class="market-toolbar">
-        <div class="search-box">
-          <span>⌕</span>
-          <input type="search" id="marketSearch"
-            placeholder="Search stocks, gold, ETFs...">
-        </div>
-
-        <select id="marketFilter" class="filter-select">
-          <option value="all">All Assets</option>
+      <div class="filter-row">
+        <input type="search" id="marketSearch" placeholder="Search assets...">
+        <select id="marketFilter">
+          <option value="all">All assets</option>
           <option value="stock">Stocks</option>
           <option value="etf">ETFs</option>
-          <option value="gold">Gold</option>
-          <option value="bond">Bonds</option>
           <option value="mutual">Mutual Funds</option>
+          <option value="bond">Bonds</option>
+          <option value="gold">Gold</option>
         </select>
       </div>
 
-      <div class="market-category-grid">
-
-        <button class="category-card" data-filter="stock">
-          <span class="category-icon">◈</span>
-          <strong>Stocks</strong>
-          <small>Equity markets</small>
-        </button>
-
-        <button class="category-card" data-filter="etf">
-          <span class="category-icon">▥</span>
-          <strong>ETFs</strong>
-          <small>Exchange traded funds</small>
-        </button>
-
-        <button class="category-card" data-filter="mutual">
-          <span class="category-icon">◉</span>
-          <strong>Mutual Funds</strong>
-          <small>Fund information</small>
-        </button>
-
-        <button class="category-card" data-filter="gold">
-          <span class="category-icon">✦</span>
-          <strong>Gold</strong>
-          <small>Precious metals</small>
-        </button>
-
-        <button class="category-card" data-filter="bond">
-          <span class="category-icon">▤</span>
-          <strong>Bonds</strong>
-          <small>Fixed income</small>
-        </button>
-
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ASSET</th>
+              <th>CATEGORY</th>
+              <th>INDICATIVE VALUE</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="marketsTable"></tbody>
+        </table>
       </div>
-
-      <div class="panel table-panel">
-
-        <div class="panel-heading">
-          <div>
-            <h3>Market Instruments</h3>
-            <p>Illustrative prices, not live market quotes.</p>
-          </div>
-          <span class="chart-tag">SAMPLE DATA</span>
-        </div>
-
-        <div class="table-responsive">
-
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>INSTRUMENT</th>
-                <th>CATEGORY</th>
-                <th>EXAMPLE PRICE</th>
-                <th>DATA STATUS</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-
-            <tbody id="marketsTable">
-
-              <tr>
-                <td>Reliance Industries</td>
-                <td>Stock</td>
-                <td>₹1,250.00</td>
-                <td><span class="table-badge">Illustrative</span></td>
-                <td><button class="small-action" data-asset="Reliance Industries">Details</button></td>
-              </tr>
-
-              <tr>
-                <td>Tata Consultancy Services</td>
-                <td>Stock</td>
-                <td>₹3,450.00</td>
-                <td><span class="table-badge">Illustrative</span></td>
-                <td><button class="small-action" data-asset="TCS">Details</button></td>
-              </tr>
-
-              <tr>
-                <td>Nifty 50 ETF</td>
-                <td>ETF</td>
-                <td>₹250.00</td>
-                <td><span class="table-badge">Illustrative</span></td>
-                <td><button class="small-action" data-asset="Nifty 50 ETF">Details</button></td>
-              </tr>
-
-              <tr>
-                <td>Gold</td>
-                <td>Gold</td>
-                <td>₹98,500.00</td>
-                <td><span class="table-badge">Illustrative</span></td>
-                <td><button class="small-action" data-asset="Gold">Details</button></td>
-              </tr>
-
-              <tr>
-                <td>Government Bond</td>
-                <td>Bond</td>
-                <td>₹1,000.00</td>
-                <td><span class="table-badge">Illustrative</span></td>
-                <td><button class="small-action" data-asset="Government Bond">Details</button></td>
-              </tr>
-
-              <tr>
-                <td>Equity Mutual Fund</td>
-                <td>Mutual</td>
-                <td>₹150.00 NAV</td>
-                <td><span class="table-badge">Illustrative</span></td>
-                <td><button class="small-action" data-asset="Equity Mutual Fund">Details</button></td>
-              </tr>
-
-            </tbody>
-          </table>
-
-        </div>
-
-      </div>
-
-      <div class="panel detail-panel" id="assetDetail">
-        <h3>Instrument Details</h3>
-        <p>Select an instrument to view its illustrative information.</p>
-      </div>
-
     </section>
 
-
-    <!-- PAGE: WATCHLIST -->
-    <section class="page-section" id="page-watchlist">
-
-      <div class="section-heading">
+    <!-- PORTFOLIO PAGE -->
+    <section class="page" id="portfolio">
+      <div class="welcome-row">
         <div>
-          <h3>Your Watchlist</h3>
-          <p>Keep track of instruments you want to follow.</p>
+          <p class="eyebrow">YOUR ASSETS</p>
+          <h1>My <span>Portfolio</span></h1>
+          <p class="muted">Your provider-linked holdings will appear here.</p>
         </div>
-      </div>
-
-      <div class="panel table-panel">
-
-        <div class="panel-heading">
-          <div>
-            <h3>Tracked Instruments</h3>
-            <p>Your saved market interests.</p>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>INSTRUMENT</th>
-                <th>CATEGORY</th>
-                <th>EXAMPLE PRICE</th>
-                <th>STATUS</th>
-                <th>ACTION</th>
-              </tr>
-            </thead>
-
-            <tbody id="watchlistTable">
-              <tr>
-                <td>Reliance Industries</td>
-                <td>Stock</td>
-                <td>₹1,250.00</td>
-                <td><span class="table-badge">Demo</span></td>
-                <td><button class="small-action remove-watchlist" data-asset="Reliance Industries">Remove</button></td>
-              </tr>
-
-              <tr>
-                <td>TCS</td>
-                <td>Stock</td>
-                <td>₹3,450.00</td>
-                <td><span class="table-badge">Demo</span></td>
-                <td><button class="small-action remove-watchlist" data-asset="TCS">Remove</button></td>
-              </tr>
-            </tbody>
-          </table>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- PAGE: PORTFOLIO -->
-    <section class="page-section" id="page-portfolio">
-
-      <div class="section-heading">
-        <div>
-          <h3>Portfolio Overview</h3>
-          <p>Illustrative holdings and asset distribution.</p>
-        </div>
-        <span class="chart-tag">DEMO PORTFOLIO</span>
-      </div>
-
-      <div class="stats-grid">
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Example Holdings Value</span>
-            <span class="stat-icon">◈</span>
-          </div>
-          <h2>₹12,45,800</h2>
-          <div class="stat-bottom">
-            <span class="neutral-text">Illustrative figure</span>
-          </div>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Example Invested Amount</span>
-            <span class="stat-icon">▤</span>
-          </div>
-          <h2>₹10,00,000</h2>
-          <div class="stat-bottom">
-            <span class="neutral-text">Illustrative figure</span>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="panel table-panel">
-
-        <div class="panel-heading">
-          <div>
-            <h3>Sample Holdings</h3>
-            <p>Example portfolio positions.</p>
-          </div>
-        </div>
-
-        <div class="table-responsive">
-
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ASSET</th>
-                <th>TYPE</th>
-                <th>QUANTITY</th>
-                <th>EXAMPLE VALUE</th>
-                <th>STATUS</th>
-              </tr>
-            </thead>
-
-            <tbody id="portfolioTable">
-
-              <tr>
-                <td>Reliance Industries</td>
-                <td>Stock</td>
-                <td>100</td>
-                <td>₹1,25,000</td>
-                <td><span class="table-badge">Demo</span></td>
-              </tr>
-
-              <tr>
-                <td>TCS</td>
-                <td>Stock</td>
-                <td>50</td>
-                <td>₹1,72,500</td>
-                <td><span class="table-badge">Demo</span></td>
-              </tr>
-
-              <tr>
-                <td>Equity Mutual Fund</td>
-                <td>Mutual Fund</td>
-                <td>500 units</td>
-                <td>₹75,000</td>
-                <td><span class="table-badge">Demo</span></td>
-              </tr>
-
-            </tbody>
-          </table>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- PAGE: ORDERS -->
-    <section class="page-section" id="page-orders">
-
-      <div class="section-heading">
-        <div>
-          <h3>Orders & Transactions</h3>
-          <p>View order information and transaction status.</p>
-        </div>
-      </div>
-
-      <div class="integration-card">
-
-        <div class="integration-icon">⇄</div>
-
-        <h3>Broker Connection Required</h3>
-
-        <p>
-          Order placement, execution, settlement and transaction history
-          require an authorised broker integration and secure backend.
-          No real orders can be placed from this preview.
-        </p>
-
-        <span class="table-badge">Provider integration pending</span>
-
-      </div>
-
-      <div class="panel table-panel">
-
-        <div class="panel-heading">
-          <div>
-            <h3>Order History</h3>
-            <p>There are no real transactions in this preview.</p>
-          </div>
-        </div>
-
-        <div class="empty-state">
-          <span>▤</span>
-          <h3>No orders available</h3>
-          <p>Connected-provider order records will appear here.</p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- PAGE: FUNDS -->
-    <section class="page-section" id="page-funds">
-
-      <div class="section-heading">
-        <div>
-          <h3>Funds & Account</h3>
-          <p>Account funding information and payment integration.</p>
-        </div>
-      </div>
-
-      <div class="integration-card">
-
-        <div class="integration-icon">◉</div>
-
-        <h3>Secure Payment Integration Required</h3>
-
-        <p>
-          Deposits, withdrawals, balances and payment confirmations
-          must be handled through a properly authorised payment or
-          financial service provider and a secure backend.
-          This interface does not accept or transfer money.
-        </p>
-
-        <span class="table-badge">Integration pending</span>
-
-      </div>
-
-      <div class="fund-action-grid">
-
-        <article class="panel fund-action-card">
-          <div class="fund-icon">↓</div>
-          <h3>Add Funds</h3>
-          <p>Payment provider integration is required to enable deposits.</p>
-          <button class="primary-button" id="depositBtn" disabled>
-            Provider Required
-          </button>
-        </article>
-
-        <article class="panel fund-action-card">
-          <div class="fund-icon">↑</div>
-          <h3>Withdraw Funds</h3>
-          <p>Secure withdrawal processing requires a verified provider.</p>
-          <button class="secondary-button" id="withdrawBtn" disabled>
-            Provider Required
-          </button>
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- PAGE: MUTUAL FUNDS -->
-    <section class="page-section" id="page-mutual-funds">
-
-      <div class="section-heading">
-        <div>
-          <h3>Mutual Funds</h3>
-          <p>Explore mutual fund categories and educational information.</p>
-        </div>
-      </div>
-
-      <div class="fund-category-grid">
-
-        <article class="panel fund-category-card">
-          <div class="category-icon">◈</div>
-          <h3>Equity Funds</h3>
-          <p>Funds that primarily invest in company shares.</p>
-          <span class="table-badge">Learn more</span>
-        </article>
-
-        <article class="panel fund-category-card">
-          <div class="category-icon">▤</div>
-          <h3>Debt Funds</h3>
-          <p>Funds that invest mainly in debt instruments.</p>
-          <span class="table-badge">Learn more</span>
-        </article>
-
-        <article class="panel fund-category-card">
-          <div class="category-icon">◉</div>
-          <h3>Hybrid Funds</h3>
-          <p>Funds combining equity and debt investments.</p>
-          <span class="table-badge">Learn more</span>
-        </article>
-
-        <article class="panel fund-category-card">
-          <div class="category-icon">▥</div>
-          <h3>Index Funds</h3>
-          <p>Funds designed to track a market index.</p>
-          <span class="table-badge">Learn more</span>
-        </article>
-
       </div>
 
       <div class="notice-banner">
-        <span class="notice-icon">ⓘ</span>
-        <p>
-          Mutual fund transactions require the appropriate registered
-          intermediaries and authorised service integrations.
-          This page is informational only.
-        </p>
-      </div>
-
-    </section>
-
-
-    <!-- PAGE: LEARN -->
-    <section class="page-section" id="page-learn">
-
-      <div class="section-heading">
+        <span>ⓘ</span>
         <div>
-          <h3>Financial Learning Centre</h3>
-          <p>Build your understanding of financial markets.</p>
+          <strong>Portfolio not connected</strong>
+          <p>Real holdings require a verified broker connection.</p>
         </div>
       </div>
 
-      <div class="learning-grid">
-
-        <article class="panel learning-card">
-          <div class="learning-icon">◈</div>
-          <span class="eyebrow">BEGINNER</span>
-          <h3>Stock Market Basics</h3>
-          <p>Understand shares, exchanges, indices and market terminology.</p>
-          <a href="https://www.nseindia.com/" target="_blank"
-            rel="noopener noreferrer">Explore NSE →</a>
-        </article>
-
-        <article class="panel learning-card">
-          <div class="learning-icon">▤</div>
-          <span class="eyebrow">LEARNING</span>
-          <h3>Mutual Fund Education</h3>
-          <p>Learn about NAV, fund categories, risk and diversification.</p>
-          <a href="https://www.amfiindia.com/" target="_blank"
-            rel="noopener noreferrer">Explore AMFI →</a>
-        </article>
-
-        <article class="panel learning-card">
-          <div class="learning-icon">◉</div>
-          <span class="eyebrow">FINANCIAL AWARENESS</span>
-          <h3>Investor Education</h3>
-          <p>Understand investor rights and financial market awareness.</p>
-          <a href="https://investor.sebi.gov.in/" target="_blank"
-            rel="noopener noreferrer">Explore SEBI →</a>
-        </article>
-
+      <div class="panel empty-state">
+        <span>◫</span>
+        <strong>No portfolio data available</strong>
+        <p>Connect an authorised investment provider to display holdings.</p>
+        <button class="primary-btn" data-goto="brokers">Explore broker connections</button>
       </div>
-
     </section>
 
+    <!-- WATCHLIST PAGE -->
+    <section class="page" id="watchlist">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">TRACK YOUR FAVOURITES</p>
+          <h1>My <span>Watchlist</span></h1>
+          <p class="muted">Keep selected market instruments together.</p>
+        </div>
+      </div>
+
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ASSET</th>
+              <th>CATEGORY</th>
+              <th>INDICATIVE VALUE</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="watchlistTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BROKERS PAGE -->
+    <section class="page" id="brokers">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">PROVIDER MANAGEMENT</p>
+          <h1>Broker <span>Gateway</span></h1>
+          <p class="muted">A foundation for future authorised broker integrations.</p>
+        </div>
+        <span class="status-pill">● 0 connected</span>
+      </div>
+
+      <div class="notice-banner">
+        <span>ⓘ</span>
+        <div>
+          <strong>Provider approval required</strong>
+          <p>Adding a provider here does not establish a live trading connection. Business API access and authorisation are required.</p>
+        </div>
+      </div>
+
+      <div class="broker-grid">
+        <article class="broker-card">
+          <div class="broker-logo">Z</div>
+          <h3>Zerodha</h3>
+          <p>Kite Connect integration slot</p>
+          <span class="connection-status">Not connected</span>
+          <button class="secondary-btn" data-broker="Zerodha">View requirements</button>
+        </article>
+
+        <article class="broker-card">
+          <div class="broker-logo">U</div>
+          <h3>Upstox</h3>
+          <p>Developer API integration slot</p>
+          <span class="connection-status">Not connected</span>
+          <button class="secondary-btn" data-broker="Upstox">View requirements</button>
+        </article>
+
+        <article class="broker-card">
+          <div class="broker-logo">B</div>
+          <h3>Angel One</h3>
+          <p>SmartAPI integration slot</p>
+          <span class="connection-status">Not connected</span>
+          <button class="secondary-btn" data-broker="Angel One">View requirements</button>
+        </article>
+
+        <article class="broker-card add-broker-card">
+          <div class="broker-logo">+</div>
+          <h3>Other Provider</h3>
+          <p>Future provider integration</p>
+          <span class="connection-status">Not configured</span>
+          <button class="secondary-btn" id="otherBrokerBtn">View requirements</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS PAGE -->
+    <section class="page" id="transactions">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">ACCOUNT RECORDS</p>
+          <h1>Transaction <span>History</span></h1>
+          <p class="muted">Provider-confirmed transactions will appear here.</p>
+        </div>
+      </div>
+
+      <div class="panel empty-state">
+        <span>↔</span>
+        <strong>No transactions available</strong>
+        <p>No financial transactions are processed by this preview website.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section class="page" id="settings">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">PREFERENCES</p>
+          <h1>Account <span>Settings</span></h1>
+        </div>
+      </div>
+
+      <div class="panel settings-panel">
+        <h3>Platform settings</h3>
+        <p>SMARTINVESTING workspace</p>
+        <div class="setting-row">
+          <span>Platform name</span>
+          <strong>SMARTINVESTING</strong>
+        </div>
+        <div class="setting-row">
+          <span>Environment</span>
+          <strong>Development preview</strong>
+        </div>
+        <div class="setting-row">
+          <span>Broker connections</span>
+          <strong>0 active</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP PAGE -->
+    <section class="page" id="help">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">SUPPORT</p>
+          <h1>Help <span>Centre</span></h1>
+          <p class="muted">Information about the SMARTINVESTING platform.</p>
+        </div>
+      </div>
+
+      <div class="panel help-panel">
+        <h3>Frequently asked questions</h3>
+        <details>
+          <summary>Are market prices live?</summary>
+          <p>No. Current displayed values are illustrative sample data.</p>
+        </details>
+        <details>
+          <summary>Can I trade through this website?</summary>
+          <p>Not yet. Trading requires an authorised broker integration.</p>
+        </details>
+        <details>
+          <summary>Can I deposit or withdraw money?</summary>
+          <p>No. Payment and withdrawal services are not connected.</p>
+        </details>
+        <details>
+          <summary>How are brokers connected?</summary>
+          <p>Through approved provider APIs and secure server-side integrations.</p>
+        </details>
+      </div>
+    </section>
 
     <!-- FOOTER -->
     <footer class="main-footer">
-      <div>
-        <strong>SMARTINVESTING</strong>
-        <p>Explore markets. Understand investments.</p>
-      </div>
-
-      <div class="footer-links">
-        <a href="https://www.sebi.gov.in/" target="_blank"
-          rel="noopener noreferrer">SEBI</a>
-        <a href="https://www.nseindia.com/" target="_blank"
-          rel="noopener noreferrer">NSE</a>
-        <a href="https://www.amfiindia.com/" target="_blank"
-          rel="noopener noreferrer">AMFI</a>
-      </div>
-
-      <small>
-        © 2026 SMARTINVESTING. All rights reserved.
-        Illustrative information only.
-      </small>
+      <span>© 2026 SMARTINVESTING</span>
+      <span>Investment involves risk. Verify all information independently.</span>
     </footer>
 
   </main>
-
 </div>
 
-
-<!-- ASSET DETAIL / CONNECTION MODAL -->
-<div class="modal-overlay" id="connectionModal">
-
-  <div class="modal-box">
-
-    <button class="modal-close" id="closeModal"
-      aria-label="Close">×</button>
-
-    <div class="modal-icon">ⓘ</div>
-
-    <h2 id="modalTitle">Provider Connection Required</h2>
-
-    <p id="modalMessage">
-      This feature requires a properly configured and authorised
-      service provider integration.
-    </p>
-
-    <button class="primary-button" id="modalOkay">Understood</button>
-
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <button class="modal-close" id="closeModal">×</button>
+    <div class="modal-icon">⇄</div>
+    <h2 id="modalTitle">Provider information</h2>
+    <p id="modalMessage"></p>
+    <button class="primary-btn" id="modalOkay">Got it</button>
   </div>
-
 </div>
 
+<div class="toast" id="toast"></div>
 
-<!-- TOAST -->
-<div class="toast" id="toast">
-  <span class="toast-icon">ⓘ</span>
-  <span id="toastMessage">Information</span>
-</div>
-
-
-<!-- JAVASCRIPT -->
 <script src="script.js"></script>
-
 </body>
 </html>
