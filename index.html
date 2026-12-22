@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b16">
-  <meta name="description" content="SMARTINVESTING - Your investment dashboard.">
-  <title>SMARTINVESTING | Investment Platform</title>
+  <meta name="description" content="SMARTINVESTING secure account access.">
+  <title>SMARTINVESTING | Account Access</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,441 +14,289 @@
 
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-<div class="app">
+<div class="auth-layout">
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
+  <!-- LEFT BRAND PANEL -->
+  <aside class="brand-panel">
+
     <a href="#" class="brand">
       <span class="brand-icon">S</span>
-      <span>SMART<span class="brand-light">INVESTING</span></span>
+      <span>SMART<span>INVESTING</span></span>
     </a>
 
-    <div class="profile-mini">
-      <div class="avatar">SI</div>
-      <div>
-        <strong>Welcome</strong>
-        <small>Investment workspace</small>
+    <div class="brand-content">
+      <span class="brand-tag">YOUR FINANCIAL WORKSPACE</span>
+
+      <h1>Make your next<br>
+        move <span>smarter.</span>
+      </h1>
+
+      <p>
+        A modern platform designed to help you
+        explore financial markets and manage
+        your investment account.
+      </p>
+
+      <div class="feature-list">
+
+        <div class="feature">
+          <span class="feature-icon">◈</span>
+          <div>
+            <strong>One connected workspace</strong>
+            <small>Manage your account in one place.</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">↗</span>
+          <div>
+            <strong>Explore global markets</strong>
+            <small>Access market information as available.</small>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">⌑</span>
+          <div>
+            <strong>Account-focused security</strong>
+            <small>Secure authentication and access controls.</small>
+          </div>
+        </div>
+
       </div>
     </div>
 
-    <p class="nav-heading">WORKSPACE</p>
-
-    <nav class="navigation">
-      <a href="#overview" class="nav-link active" data-page="overview">
-        <span>▦</span> Overview
-      </a>
-      <a href="#markets" class="nav-link" data-page="markets">
-        <span>⌁</span> Markets
-      </a>
-      <a href="#portfolio" class="nav-link" data-page="portfolio">
-        <span>◫</span> Portfolio
-      </a>
-      <a href="#watchlist" class="nav-link" data-page="watchlist">
-        <span>☆</span> Watchlist
-      </a>
-      <a href="#brokers" class="nav-link" data-page="brokers">
-        <span>⇄</span> Brokers
-      </a>
-      <a href="#transactions" class="nav-link" data-page="transactions">
-        <span>↔</span> Transactions
-      </a>
-    </nav>
-
-    <p class="nav-heading">ACCOUNT</p>
-
-    <nav class="navigation">
-      <a href="#settings" class="nav-link" data-page="settings">
-        <span>⚙</span> Settings
-      </a>
-      <a href="#help" class="nav-link" data-page="help">
-        <span>?</span> Help Centre
-      </a>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <div class="security-note">
-        <span>✦</span>
-        <strong>Secure workspace</strong>
-        <small>Provider connections require verification.</small>
-      </div>
-      <div class="sidebar-footer">SMARTINVESTING © 2026</div>
+    <div class="brand-footer">
+      © 2026 SMARTINVESTING. All rights reserved.
     </div>
+
   </aside>
 
-  <!-- MAIN CONTENT -->
-  <main class="main">
+  <!-- RIGHT AUTHENTICATION PANEL -->
+  <main class="auth-main">
 
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="menu-btn" id="menuBtn">☰</button>
-        <div>
-          <div class="breadcrumb">Workspace / <strong id="pageName">Overview</strong></div>
-          <small class="date-text" id="currentDate"></small>
+    <div class="auth-top">
+      <span class="mobile-brand">SMARTINVESTING</span>
+      <span class="secure-label">
+        <span class="secure-dot"></span>
+        Secure account access
+      </span>
+    </div>
+
+    <div class="auth-container">
+
+      <!-- LOGIN -->
+      <section class="auth-card active" id="loginSection">
+
+        <div class="auth-heading">
+          <span class="welcome-tag">WELCOME BACK</span>
+          <h2>Sign in to your<br><span>account.</span></h2>
+          <p>Enter your details to access your workspace.</p>
         </div>
-      </div>
 
-      <div class="topbar-right">
-        <button class="icon-btn" id="notificationBtn">♧</button>
-        <div class="user-avatar">SI</div>
-      </div>
-    </header>
+        <form id="loginForm">
 
-    <!-- OVERVIEW PAGE -->
-    <section class="page active" id="overview">
-
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">YOUR FINANCIAL WORKSPACE</p>
-          <h1>Investment <span>Overview</span></h1>
-          <p class="muted">Explore markets and monitor your portfolio.</p>
-        </div>
-        <span class="status-pill">● Platform preview</span>
-      </div>
-
-      <div class="notice-banner">
-        <span>ⓘ</span>
-        <div>
-          <strong>Illustrative market information</strong>
-          <p>Displayed figures are sample data, not live quotes or available customer funds.</p>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Portfolio Value</span>
-            <span class="stat-icon">◫</span>
+          <div class="form-group">
+            <label for="loginEmail">Email address</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
           </div>
-          <h2>₹0.00</h2>
-          <small>Connect an authorised provider</small>
-        </article>
 
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Available Balance</span>
-            <span class="stat-icon">◈</span>
-          </div>
-          <h2>₹0.00</h2>
-          <small>No funds are held by this website</small>
-        </article>
+          <div class="form-group">
+            <div class="label-row">
+              <label for="loginPassword">Password</label>
+              <button type="button" class="text-link" id="forgotBtn">
+                Forgot password?
+              </button>
+            </div>
 
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Active Investments</span>
-            <span class="stat-icon">↗</span>
-          </div>
-          <h2>0</h2>
-          <small>Provider integration required</small>
-        </article>
-
-        <article class="stat-card">
-          <div class="stat-top">
-            <span>Connected Brokers</span>
-            <span class="stat-icon">⇄</span>
-          </div>
-          <h2 id="brokerCount">0</h2>
-          <small>Verified connections only</small>
-        </article>
-      </div>
-
-      <div class="section-heading">
-        <div>
-          <h2>Market Watch</h2>
-          <p>Explore selected market instruments.</p>
-        </div>
-        <button class="text-btn" data-goto="markets">View markets →</button>
-      </div>
-
-      <div class="market-preview">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ASSET</th>
-                <th>TYPE</th>
-                <th>INDICATIVE VALUE</th>
-                <th>DATA STATUS</th>
-              </tr>
-            </thead>
-            <tbody id="overviewMarkets"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="bottom-grid">
-        <article class="panel">
-          <div class="section-heading">
-            <div>
-              <h2>Portfolio Activity</h2>
-              <p>Your recent account activity</p>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="password-toggle" data-target="loginPassword">
+                Show
+              </button>
             </div>
           </div>
-          <div class="empty-state">
-            <span>◫</span>
-            <strong>No activity yet</strong>
-            <p>Verified provider activity will appear here when connected.</p>
-          </div>
-        </article>
 
-        <article class="panel">
-          <div class="section-heading">
-            <div>
-              <h2>Broker Connections</h2>
-              <p>Manage provider integrations</p>
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe">
+              <span>Remember me on this device</span>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Sign in <span>→</span>
+          </button>
+
+          <div class="form-message" id="loginMessage" role="status"></div>
+
+        </form>
+
+        <div class="auth-switch">
+          Don't have an account?
+          <button type="button" data-switch="register">Create account</button>
+        </div>
+
+      </section>
+
+      
+
+      <!-- REGISTRATION -->
+      <section class="auth-card" id="registerSection">
+
+        <div class="auth-heading">
+          <span class="welcome-tag">GET STARTED</span>
+          <h2>Create your<br><span>account.</span></h2>
+          <p>Register to create your SMARTINVESTING account.</p>
+        </div>
+
+        <form id="registerForm">
+
+          <div class="form-group">
+            <label for="fullName">Full name</label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              minlength="2"
+              maxlength="100"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Email address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Create password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="registerPassword"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                minlength="12"
+                required
+              >
+              <button type="button" class="password-toggle" data-target="registerPassword">
+                Show
+              </button>
+            </div>
+            <small class="input-hint">
+              Use at least 12 characters.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Enter password again"
+                autocomplete="new-password"
+                minlength="12"
+                required
+              >
+              <button type="button" class="password-toggle" data-target="confirmPassword">
+                Show
+              </button>
             </div>
           </div>
-          <div class="empty-state">
-            <span>⇄</span>
-            <strong>No brokers connected</strong>
-            <p>Approved broker integrations will appear here.</p>
-            <button class="primary-btn" data-goto="brokers">Manage brokers</button>
+
+          <label class="checkbox-label terms-label">
+            <input type="checkbox" id="acceptTerms" required>
+            <span>
+              I agree to the Terms of Service and Privacy Policy.
+            </span>
+          </label>
+
+          <button type="submit" class="submit-btn">
+            Create account <span>→</span>
+          </button>
+
+          <div class="form-message" id="registerMessage" role="status"></div>
+
+        </form>
+
+        <div class="auth-switch">
+          Already have an account?
+          <button type="button" data-switch="login">Sign in</button>
+        </div>
+
+      </section>
+
+      <!-- FORGOT PASSWORD -->
+      <section class="auth-card" id="forgotSection">
+
+        <div class="auth-heading">
+          <span class="welcome-tag">ACCOUNT RECOVERY</span>
+          <h2>Reset your<br><span>password.</span></h2>
+          <p>Enter your registered email to request a password reset link.</p>
+        </div>
+
+        <form id="forgotForm">
+
+          <div class="form-group">
+            <label for="forgotEmail">Email address</label>
+            <input
+              type="email"
+              id="forgotEmail"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            >
           </div>
-        </article>
-      </div>
 
-    </section>
+          <button type="submit" class="submit-btn">
+            Send reset link <span>→</span>
+          </button>
 
-   
-    <!-- MARKETS PAGE -->
-    <section class="page" id="markets">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">EXPLORE ASSETS</p>
-          <h1>Global <span>Markets</span></h1>
-          <p class="muted">Browse different investment categories.</p>
+          <div class="form-message" id="forgotMessage" role="status"></div>
+
+        </form>
+
+        <div class="auth-switch">
+          Remember your password?
+          <button type="button" data-switch="login">Back to login</button>
         </div>
-      </div>
 
-      <div class="filter-row">
-        <input type="search" id="marketSearch" placeholder="Search assets...">
-        <select id="marketFilter">
-          <option value="all">All assets</option>
-          <option value="stock">Stocks</option>
-          <option value="etf">ETFs</option>
-          <option value="mutual">Mutual Funds</option>
-          <option value="bond">Bonds</option>
-          <option value="gold">Gold</option>
-        </select>
-      </div>
+      </section>
 
-      <div class="panel table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ASSET</th>
-              <th>CATEGORY</th>
-              <th>INDICATIVE VALUE</th>
-              <th>STATUS</th>
-            </tr>
-          </thead>
-          <tbody id="marketsTable"></tbody>
-        </table>
-      </div>
-    </section>
+    </div>
 
-    <!-- PORTFOLIO PAGE -->
-    <section class="page" id="portfolio">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">YOUR ASSETS</p>
-          <h1>My <span>Portfolio</span></h1>
-          <p class="muted">Your provider-linked holdings will appear here.</p>
-        </div>
-      </div>
-
-      <div class="notice-banner">
-        <span>ⓘ</span>
-        <div>
-          <strong>Portfolio not connected</strong>
-          <p>Real holdings require a verified broker connection.</p>
-        </div>
-      </div>
-
-      <div class="panel empty-state">
-        <span>◫</span>
-        <strong>No portfolio data available</strong>
-        <p>Connect an authorised investment provider to display holdings.</p>
-        <button class="primary-btn" data-goto="brokers">Explore broker connections</button>
-      </div>
-    </section>
-
-    <!-- WATCHLIST PAGE -->
-    <section class="page" id="watchlist">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">TRACK YOUR FAVOURITES</p>
-          <h1>My <span>Watchlist</span></h1>
-          <p class="muted">Keep selected market instruments together.</p>
-        </div>
-      </div>
-
-      <div class="panel table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ASSET</th>
-              <th>CATEGORY</th>
-              <th>INDICATIVE VALUE</th>
-              <th>ACTION</th>
-            </tr>
-          </thead>
-          <tbody id="watchlistTable"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- BROKERS PAGE -->
-    <section class="page" id="brokers">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">PROVIDER MANAGEMENT</p>
-          <h1>Broker <span>Gateway</span></h1>
-          <p class="muted">A foundation for future authorised broker integrations.</p>
-        </div>
-        <span class="status-pill">● 0 connected</span>
-      </div>
-
-      <div class="notice-banner">
-        <span>ⓘ</span>
-        <div>
-          <strong>Provider approval required</strong>
-          <p>Adding a provider here does not establish a live trading connection. Business API access and authorisation are required.</p>
-        </div>
-      </div>
-
-      <div class="broker-grid">
-        <article class="broker-card">
-          <div class="broker-logo">Z</div>
-          <h3>Zerodha</h3>
-          <p>Kite Connect integration slot</p>
-          <span class="connection-status">Not connected</span>
-          <button class="secondary-btn" data-broker="Zerodha">View requirements</button>
-        </article>
-
-        <article class="broker-card">
-          <div class="broker-logo">U</div>
-          <h3>Upstox</h3>
-          <p>Developer API integration slot</p>
-          <span class="connection-status">Not connected</span>
-          <button class="secondary-btn" data-broker="Upstox">View requirements</button>
-        </article>
-
-        <article class="broker-card">
-          <div class="broker-logo">B</div>
-          <h3>Angel One</h3>
-          <p>SmartAPI integration slot</p>
-          <span class="connection-status">Not connected</span>
-          <button class="secondary-btn" data-broker="Angel One">View requirements</button>
-        </article>
-
-        <article class="broker-card add-broker-card">
-          <div class="broker-logo">+</div>
-          <h3>Other Provider</h3>
-          <p>Future provider integration</p>
-          <span class="connection-status">Not configured</span>
-          <button class="secondary-btn" id="otherBrokerBtn">View requirements</button>
-        </article>
-      </div>
-    </section>
-
-    <!-- TRANSACTIONS PAGE -->
-    <section class="page" id="transactions">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">ACCOUNT RECORDS</p>
-          <h1>Transaction <span>History</span></h1>
-          <p class="muted">Provider-confirmed transactions will appear here.</p>
-        </div>
-      </div>
-
-      <div class="panel empty-state">
-        <span>↔</span>
-        <strong>No transactions available</strong>
-        <p>No financial transactions are processed by this preview website.</p>
-      </div>
-    </section>
-
-    <!-- SETTINGS PAGE -->
-    <section class="page" id="settings">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">PREFERENCES</p>
-          <h1>Account <span>Settings</span></h1>
-        </div>
-      </div>
-
-      <div class="panel settings-panel">
-        <h3>Platform settings</h3>
-        <p>SMARTINVESTING workspace</p>
-        <div class="setting-row">
-          <span>Platform name</span>
-          <strong>SMARTINVESTING</strong>
-        </div>
-        <div class="setting-row">
-          <span>Environment</span>
-          <strong>Development preview</strong>
-        </div>
-        <div class="setting-row">
-          <span>Broker connections</span>
-          <strong>0 active</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- HELP PAGE -->
-    <section class="page" id="help">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">SUPPORT</p>
-          <h1>Help <span>Centre</span></h1>
-          <p class="muted">Information about the SMARTINVESTING platform.</p>
-        </div>
-      </div>
-
-      <div class="panel help-panel">
-        <h3>Frequently asked questions</h3>
-        <details>
-          <summary>Are market prices live?</summary>
-          <p>No. Current displayed values are illustrative sample data.</p>
-        </details>
-        <details>
-          <summary>Can I trade through this website?</summary>
-          <p>Not yet. Trading requires an authorised broker integration.</p>
-        </details>
-        <details>
-          <summary>Can I deposit or withdraw money?</summary>
-          <p>No. Payment and withdrawal services are not connected.</p>
-        </details>
-        <details>
-          <summary>How are brokers connected?</summary>
-          <p>Through approved provider APIs and secure server-side integrations.</p>
-        </details>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="main-footer">
-      <span>© 2026 SMARTINVESTING</span>
-      <span>Investment involves risk. Verify all information independently.</span>
-    </footer>
+    <div class="auth-bottom">
+      <span>SMARTINVESTING</span>
+      <span>Secure access to your account</span>
+    </div>
 
   </main>
-</div>
 
-<!-- MODAL -->
-<div class="modal-backdrop" id="modal">
-  <div class="modal">
-    <button class="modal-close" id="closeModal">×</button>
-    <div class="modal-icon">⇄</div>
-    <h2 id="modalTitle">Provider information</h2>
-    <p id="modalMessage"></p>
-    <button class="primary-btn" id="modalOkay">Got it</button>
-  </div>
 </div>
-
-<div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
 </body>
