@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SMART INVESTING</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">S</div>
+            <span>SMART<span class="brand-highlight">INVESTING</span></span>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-link active">
+                <span>◫</span> Overview
+            </a>
+
+            <a href="#portfolio" class="nav-link">
+                <span>▤</span> Portfolio
+            </a>
+
+            <a href="#markets" class="nav-link">
+                <span>◈</span> Markets
+            </a>
+
+            <a href="#watchlist" class="nav-link">
+                <span>☆</span> Watchlist
+            </a>
+
+            <a href="#activity" class="nav-link">
+                <span>◷</span> Activity
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label secondary-label">PREFERENCES</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#profile" class="nav-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="#settings" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+
+            <a href="#" class="nav-link logout-link" id="logoutBtn">
+                <span>↪</span> Log Out
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="support-icon">?</div>
+            <div>
+                <strong>Need help?</strong>
+                <p>Contact our support team.</p>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <div class="breadcrumb">
+                <span>Pages</span>
+                <span>/</span>
+                <strong>Overview</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="icon-button" aria-label="Notifications">♧</button>
+
+                <div class="user-profile">
+                    <div class="user-avatar">U</div>
+                    <div class="user-info">
+                        <strong>User Account</strong>
+                        <span>Personal Account</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+            <div class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR FINANCIAL SPACE</p>
+                    <h1>Welcome back!</h1>
+                    <p class="welcome-subtitle">
+                        Here's an overview of your investment workspace.
+                    </p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+            </div>
+
+
+            <!-- DEMO NOTICE -->
+
+            <div class="demo-notice">
+                <span>ⓘ</span>
+                <p>
+                    Preview mode: All balances, prices and activity shown
+                    here are illustrative sample data, not live financial information.
+                </p>
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <section class="summary-grid" id="portfolio">
+
+                <div class="summary-card balance-card">
+
+                    <div class="card-top">
+                        <span>Total Portfolio Value</span>
+                        <span class="card-symbol">◈</span>
+                    </div>
+
+                    <h2>₹0.00</h2>
+
+                    <p class="card-description">
+                        Your portfolio will appear here after integration.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+                        <span>Total Investments</span>
+                        <span class="card-symbol">▤</span>
+                    </div>
+
+                    <h2>₹0.00</h2>
+
+                    <p class="card-description">
+                        No investment records connected.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+                        <span>Available Balance</span>
+                        <span class="card-symbol">◉</span>
+                    </div>
+
+                    <h2>₹0.00</h2>
+
+                    <p class="card-description">
+                        No payment account connected.
+                    </p>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+                        <span>Portfolio Return</span>
+                        <span class="card-symbol">↗</span>
+                    </div>
+
+                    <h2>—</h2>
+
+                    <p class="card-description">
+                        Performance data unavailable.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PORTFOLIO AREA -->
+
+            <section class="content-grid">
+
+                <div class="panel portfolio-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Portfolio Performance</h3>
+                            <p>Performance chart will appear after data integration.</p>
+                        </div>
+
+                        <span class="sample-tag">PREVIEW</span>
+                    </div>
+
+                    <div class="chart-placeholder">
+                        <div class="chart-icon">⌁</div>
+                        <h4>No portfolio data yet</h4>
+                        <p>Connect an authorised investment provider to view performance.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+
+                <div class="panel actions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Investment services</p>
+                        </div>
+                    </div>
+
+                    <div class="action-list">
+
+                        <button class="action-item" type="button" disabled>
+                            <span class="action-icon purple">↗</span>
+                            <span>
+                                <strong>Invest</strong>
+                                <small>Coming soon</small>
+                            </span>
+                            <span class="action-arrow">›</span>
+                        </button>
+
+                        <button class="action-item" type="button" disabled>
+                            <span class="action-icon blue">＋</span>
+                            <span>
+                                <strong>Add Funds</strong>
+                                <small>Payment integration pending</small>
+                            </span>
+                            <span class="action-arrow">›</span>
+                        </button>
+
+                        <button class="action-item" type="button" disabled>
+                            <span class="action-icon green">↓</span>
+                            <span>
+                                <strong>Withdraw</strong>
+                                <small>Payment integration pending</small>
+                            </span>
+                            <span class="action-arrow">›</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MARKETS -->
+
+            <section class="panel markets-panel" id="markets">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Explore Markets</h3>
+                        <p>Discover available investment categories.</p>
+                    </div>
+
+                    <span class="sample-tag">COMING SOON</span>
+                </div>
+
+                <div class="market-grid">
+
+                    <div class="market-card">
+                        <div class="market-icon">▥</div>
+                        <h4>Stocks</h4>
+                        <p>Equity markets</p>
+                    </div>
+
+                    <div class="market-card">
+                        <div class="market-icon">◈</div>
+                        <h4>Mutual Funds</h4>
+                        <p>Managed investments</p>
+                    </div>
+
+                    <div class="market-card">
+                        <div class="market-icon">▤</div>
+                        <h4>ETFs</h4>
+                        <p>Exchange-traded funds</p>
+                    </div>
+
+                    <div class="market-card">
+                        <div class="market-icon">◇</div>
+                        <h4>Bonds</h4>
+                        <p>Fixed-income securities</p>
+                    </div>
+
+                    <div class="market-card">
+                        <div class="market-icon">◉</div>
+                        <h4>Gold</h4>
+                        <p>Gold investment products</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- WATCHLIST + ACTIVITY -->
+
+            <section class="content-grid lower-grid">
+
+                <div class="panel" id="watchlist">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>My Watchlist</h3>
+                            <p>Track your selected markets.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <span>☆</span>
+                        <p>Your watchlist is empty.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel" id="activity">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Activity</h3>
+                            <p>Your latest account activity.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <span>◷</span>
+                        <p>No transactions available.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+                <p>© 2026 SMART INVESTING. All rights reserved.</p>
+                <p>Investment services subject to applicable regulations.</p>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
