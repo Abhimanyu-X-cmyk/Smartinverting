@@ -1,9 +1,8 @@
 
-/* =====================================
-   SMART INVESTING DASHBOARD
-  
-
-===================================== */
+/* =========================================
+   SMART INVESTING
+   COMPLETE DASHBOARD STYLESHEET
+========================================= */
 
 :root {
     --bg: #080b14;
@@ -25,6 +24,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -34,8 +34,12 @@ body {
     min-height: 100vh;
 }
 
-button {
+button, input, select {
     font-family: inherit;
+}
+
+button {
+    color: inherit;
 }
 
 .dashboard-layout {
@@ -65,7 +69,6 @@ button {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: 17px;
-    letter-spacing: -0.5px;
 }
 
 .brand-icon {
@@ -304,11 +307,6 @@ button {
     border-radius: 10px;
     background: var(--panel);
 }
-
-
-/* =====================================
-  
-===================================== */
 
 /* DEMO NOTICE */
 
@@ -624,6 +622,177 @@ button {
     color: #9e8cff;
 }
 
+/* =====================================
+   PROFILE SECTION
+===================================== */
+
+.profile-section {
+    margin-bottom: 22px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.profile-heading-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.profile-heading-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.profile-field label {
+    color: #c9cee0;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-field input,
+.profile-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    outline: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #0c1221;
+    color: white;
+    font-size: 13px;
+    transition: border-color 0.2s ease;
+}
+
+.profile-field input::placeholder {
+    color: #68738a;
+}
+
+.profile-field input:focus,
+.profile-field select:focus {
+    border-color: var(--purple);
+}
+
+.profile-field input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.profile-field select option {
+    background: #111728;
+    color: white;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.save-profile-btn {
+    min-height: 45px;
+    padding: 0 23px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, var(--purple), var(--blue));
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.save-profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(128,101,237,0.2);
+}
+
+.profile-message {
+    color: #8ce8b0;
+    font-size: 12px;
+}
+
+/* =====================================
+   ACCOUNT SETTINGS
+===================================== */
+
+.settings-section {
+    margin-bottom: 22px;
+}
+
+.settings-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-info strong {
+    font-size: 13px;
+}
+
+.setting-info p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.setting-status {
+    padding: 7px 10px;
+    border-radius: 7px;
+    background: rgba(128,101,237,0.12);
+    color: #b8a8ff;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 /* FOOTER */
 
 .dashboard-footer {
@@ -636,9 +805,22 @@ button {
     font-size: 10px;
 }
 
-/* MOBILE RESPONSIVENESS */
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #a99aff;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 1150px) {
+
     .summary-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -657,13 +839,16 @@ button {
 }
 
 @media (max-width: 850px) {
+
     .sidebar {
         position: fixed;
         z-index: 100;
         top: 0;
         left: -270px;
         height: 100vh;
+        height: 100dvh;
         transition: left 0.25s ease;
+        overflow-y: auto;
     }
 
     .sidebar.open {
@@ -693,6 +878,7 @@ button {
 }
 
 @media (max-width: 580px) {
+
     .page-content {
         padding: 23px 15px;
     }
@@ -744,12 +930,30 @@ button {
         padding: 17px;
     }
 
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header {
+        padding: 15px;
+    }
+
+    .profile-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .setting-item {
+        align-items: flex-start;
+    }
+
     .dashboard-footer {
         flex-direction: column;
     }
 }
 
 @media (max-width: 360px) {
+
     .summary-grid {
         grid-template-columns: 1fr;
     }
@@ -757,5 +961,10 @@ button {
     .market-grid {
         grid-template-columns: 1fr 1fr;
     }
+
+    .setting-item {
+        flex-direction: column;
+    }
 }
 
+/* END OF SMART INVESTING CSS */
