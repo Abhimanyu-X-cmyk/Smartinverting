@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -289,9 +288,18 @@
         <div class="section-intro">
           <span class="eyebrow">DISCOVER INVESTMENTS</span>
           <h1>Explore markets</h1>
-          <p>Browse market categories and learn about available investment products.</p>
+          <p>Explore Indian and international market instruments in one workspace.</p>
         </div>
 
+        <div class="notice-banner">
+          <span>ⓘ</span>
+          <div>
+            <strong>Global catalogue preview</strong>
+            <p>This directory is being prepared for verified global instruments. Market prices are not live and no real orders can be placed.</p>
+          </div>
+        </div>
+
+        <!-- EXISTING MARKET CATEGORIES -->
         <div class="market-category-grid" id="marketCategories">
           <button class="category-card active" data-category="All">All Markets</button>
           <button class="category-card" data-category="Indian Stocks">Indian Stocks</button>
@@ -309,9 +317,143 @@
           <button class="category-card" data-category="International Stocks">International Stocks</button>
         </div>
 
+        <!-- GLOBAL MARKETS EXPLORER -->
+        <article class="panel global-explorer" id="globalMarketsExplorer">
+
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">WORLDWIDE MARKET DIRECTORY</span>
+              <h3>Global Markets Explorer</h3>
+              <p>Browse instruments by region, country, asset type and exchange.</p>
+            </div>
+            <span class="status-pill">Catalogue preview</span>
+          </div>
+
+          <!-- GLOBAL MARKET STATISTICS -->
+          <div class="global-stats-grid">
+            <div class="global-stat-card">
+              <span>Catalogue instruments</span>
+              <strong id="globalInstrumentCount">0</strong>
+              <small>Verified entries loaded</small>
+            </div>
+
+            <div class="global-stat-card">
+              <span>Countries</span>
+              <strong id="globalCountryCount">0</strong>
+              <small>Countries represented</small>
+            </div>
+
+            <div class="global-stat-card">
+              <span>Exchanges</span>
+              <strong id="globalExchangeCount">0</strong>
+              <small>Exchanges represented</small>
+            </div>
+          </div>
+
+          <!-- GLOBAL FILTERS -->
+          <div class="global-filter-grid">
+
+            <div class="global-filter">
+              <label for="globalRegion">Region</label>
+              <select id="globalRegion">
+                <option value="">All regions</option>
+              </select>
+            </div>
+
+            <div class="global-filter">
+              <label for="globalCountry">Country</label>
+              <select id="globalCountry">
+                <option value="">All countries</option>
+              </select>
+            </div>
+
+            <div class="global-filter">
+              <label for="globalType">Asset type</label>
+              <select id="globalType">
+                <option value="">All asset types</option>
+                <option value="Index">Indices</option>
+                <option value="Stock">Stocks</option>
+                <option value="ETF">ETFs</option>
+                <option value="Mutual Fund">Mutual Funds</option>
+                <option value="Government Bond">Government Bonds</option>
+                <option value="Corporate Bond">Corporate Bonds</option>
+                <option value="Currency">Currencies</option>
+                <option value="Commodity">Commodities</option>
+              </select>
+            </div>
+
+            <div class="global-filter">
+              <label for="globalExchange">Exchange</label>
+              <select id="globalExchange">
+                <option value="">All exchanges</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- GLOBAL SEARCH AND RESET -->
+          <div class="global-directory-tools">
+            <input
+              type="search"
+              id="globalMarketsSearch"
+              placeholder="Search company, symbol, index or exchange..."
+              aria-label="Search global market instruments"
+            >
+
+            <button type="button" class="secondary-btn" id="resetGlobalFilters">
+              Reset filters
+            </button>
+          </div>
+
+          <div class="global-results-heading">
+            <div>
+              <strong>Market directory</strong>
+              <span id="globalResultCount">Loading catalogue...</span>
+            </div>
+            <span class="demo-label">DEMO DIRECTORY</span>
+          </div>
+
+          <!-- GLOBAL DIRECTORY TABLE -->
+          <div class="table-wrap global-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Instrument</th>
+                  <th>Symbol</th>
+                  <th>Country</th>
+                  <th>Asset type</th>
+                  <th>Exchange</th>
+                  <th>Data status</th>
+                </tr>
+              </thead>
+              <tbody id="globalMarketsBody">
+                <tr>
+                  <td colspan="6" class="empty-state">
+                    Global catalogue will appear here when global-markets.js is connected.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="disclaimer">
+            Catalogue entries must be verified before publication. This directory does not provide live quotes, investment recommendations or trading functionality.
+          </p>
+
+        </article>
+
+        <!-- EXISTING MARKET TABLE -->
         <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">MARKET SNAPSHOT</span>
+              <h3>Featured instruments</h3>
+            </div>
+            <span class="status-pill">Sample data</span>
+          </div>
+
           <div class="market-tools">
-            <input id="marketSearch" type="search" placeholder="Search assets...">
+            <input id="marketSearch" type="search" placeholder="Search featured assets...">
 
             <select id="marketSort" aria-label="Sort market assets">
               <option value="name">Sort by name</option>
@@ -335,13 +477,14 @@
             </table>
           </div>
 
-          <p class="disclaimer">All market figures are sample data. Indices are benchmarks, not directly purchasable assets.</p>
+          <p class="disclaimer">
+            All market figures are sample data. Indices are benchmarks, not directly purchasable assets.
+          </p>
         </article>
 
         <div id="assetDetail" class="panel hidden"></div>
 
       </section>
-
 
       <!-- PORTFOLIO -->
       <section class="page-section" id="page-portfolio">
@@ -420,6 +563,7 @@
           </div>
         </article>
       </section>
+
 
       <!-- NOTIFICATIONS -->
       <section class="page-section" id="page-notifications">
