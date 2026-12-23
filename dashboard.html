@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,12 +13,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="premium-experience.css">
 </head>
-<body>
 
+<body>
 <div class="app-shell">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
 
     <a class="brand" href="#overview">
@@ -76,7 +77,6 @@
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main-area">
 
     <header class="topbar">
@@ -100,9 +100,7 @@
 
     </header>
 
-    <!-- GLOBAL SEARCH -->
     <div class="search-panel hidden" id="searchPanel">
-
       <input
         id="globalSearch"
         type="search"
@@ -113,7 +111,6 @@
       <div id="searchResults" class="search-results">
         <p>Search across SMART INVESTING.</p>
       </div>
-
     </div>
 
     <div class="content-area">
@@ -124,9 +121,12 @@
         <div class="welcome-row">
           <div>
             <span class="eyebrow">YOUR FINANCIAL WORKSPACE</span>
-            <h1>Welcome back, <span id="welcomeName">Investor</span> ✦</h1>
-            <p>Here's your financial workspace overview.</p>
+
+            <h1>WELCOME, <span id="welcomeName">INVESTOR</span> ✦</h1>
+
+            <p>GOOD EVENING</p>
           </div>
+
           <div class="date-display" id="currentDate"></div>
         </div>
 
@@ -244,10 +244,9 @@
             <p class="disclaimer">Illustrative allocation, not actual holdings.</p>
 
           </article>
-
         </div>
 
-        <!-- MARKET TICKER -->
+        <!-- MARKET WATCH -->
         <article class="panel market-panel">
 
           <div class="panel-heading">
@@ -264,7 +263,6 @@
 
         </article>
 
-        <!-- QUICK ACCESS -->
         <div class="section-heading">
           <div>
             <span class="eyebrow">QUICK ACCESS</span>
@@ -300,9 +298,7 @@
 
         </div>
 
-        <!-- NEWS PREVIEW -->
         <article class="panel">
-
           <div class="panel-heading">
             <div>
               <span class="eyebrow">STAY INFORMED</span>
@@ -312,10 +308,10 @@
           </div>
 
           <div id="overviewNews" class="news-list"></div>
-
         </article>
 
       </section>
+
 
       <!-- MARKETS -->
       <section class="page-section" id="page-markets">
@@ -334,9 +330,7 @@
           </div>
         </div>
 
-        <!-- MARKET CATEGORIES -->
         <div class="market-category-grid" id="marketCategories">
-
           <button class="category-card active" data-category="All">All Markets</button>
           <button class="category-card" data-category="Indian Stocks">Indian Stocks</button>
           <button class="category-card" data-category="NIFTY 50">NIFTY 50</button>
@@ -351,7 +345,6 @@
           <button class="category-card" data-category="Currency">Currency</button>
           <button class="category-card" data-category="Commodities">Commodities</button>
           <button class="category-card" data-category="International Stocks">International Stocks</button>
-
         </div>
 
         <!-- GLOBAL MARKETS EXPLORER -->
@@ -366,7 +359,6 @@
             <span class="status-pill">Catalogue preview</span>
           </div>
 
-          <!-- GLOBAL STATISTICS -->
           <div class="global-stats-grid">
 
             <div class="global-stat-card">
@@ -389,7 +381,6 @@
 
           </div>
 
-          <!-- GLOBAL FILTERS -->
           <div class="global-filter-grid">
 
             <div class="global-filter">
@@ -422,7 +413,6 @@
 
           </div>
 
-          <!-- SEARCH AND RESET -->
           <div class="global-directory-tools">
 
             <input
@@ -432,17 +422,12 @@
               aria-label="Search global market instruments"
             >
 
-            <button
-              type="button"
-              class="secondary-btn"
-              id="resetGlobalFilters"
-            >
+            <button type="button" class="secondary-btn" id="resetGlobalFilters">
               Reset filters
             </button>
 
           </div>
 
-          <!-- RESULTS HEADER -->
           <div class="global-results-heading">
             <div>
               <strong>Market directory</strong>
@@ -451,9 +436,7 @@
             <span class="demo-label">DEMO DIRECTORY</span>
           </div>
 
-          <!-- GLOBAL TABLE -->
           <div class="table-wrap global-table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -474,7 +457,6 @@
                 </tr>
               </tbody>
             </table>
-
           </div>
 
           <p class="disclaimer">
@@ -495,7 +477,6 @@
           </div>
 
           <div class="market-tools">
-
             <input
               id="marketSearch"
               type="search"
@@ -508,11 +489,9 @@
               <option value="price">Sort by price</option>
               <option value="change">Sort by movement</option>
             </select>
-
           </div>
 
           <div class="table-wrap">
-
             <table>
               <thead>
                 <tr>
@@ -523,10 +502,8 @@
                   <th>Action</th>
                 </tr>
               </thead>
-
               <tbody id="marketTableBody"></tbody>
             </table>
-
           </div>
 
           <p class="disclaimer">
@@ -557,7 +534,6 @@
         </div>
 
         <div class="summary-grid">
-
           <article class="summary-card">
             <span>Sample portfolio value</span>
             <h2>₹1,25,000</h2>
@@ -572,11 +548,9 @@
             <span>Illustrative change</span>
             <h2 class="positive">+4.17%</h2>
           </article>
-
         </div>
 
         <article class="panel">
-
           <div class="panel-heading">
             <div>
               <span class="eyebrow">ALLOCATION</span>
@@ -592,7 +566,6 @@
           </div>
 
           <p class="disclaimer">Illustrative allocation only.</p>
-
         </article>
 
       </section>
@@ -607,7 +580,6 @@
         </div>
 
         <article class="panel">
-
           <div class="panel-heading">
             <div>
               <h3>Saved assets</h3>
@@ -620,7 +592,6 @@
               Your watchlist is empty. Explore markets to add assets.
             </p>
           </div>
-
         </article>
 
       </section>
@@ -654,6 +625,7 @@
 
       </section>
 
+
       <!-- NOTIFICATIONS -->
       <section class="page-section" id="page-notifications">
 
@@ -664,7 +636,6 @@
         </div>
 
         <article class="panel">
-
           <div class="panel-heading">
             <h3>Recent notifications</h3>
             <button class="secondary-btn" id="markAllRead">Mark all as read</button>
@@ -700,7 +671,6 @@
             </div>
 
           </div>
-
         </article>
 
       </section>
@@ -723,7 +693,6 @@
         </div>
 
         <article class="panel">
-
           <div id="newsFeed" class="news-list">
 
             <div class="news-item">
@@ -745,7 +714,6 @@
             </div>
 
           </div>
-
         </article>
 
       </section>
@@ -760,7 +728,6 @@
         </div>
 
         <article class="panel">
-
           <div class="panel-heading">
             <h3>Available reports</h3>
           </div>
@@ -779,7 +746,6 @@
           <p class="disclaimer">
             This report contains demonstration figures, not actual account or investment records.
           </p>
-
         </article>
 
       </section>
@@ -796,7 +762,6 @@
         <div class="membership-grid">
 
           <article class="panel plan-card">
-
             <span class="plan-label">STARTER</span>
             <h2>Free</h2>
             <p>Explore the basic workspace.</p>
@@ -808,14 +773,10 @@
               <li>Educational content</li>
             </ul>
 
-            <button class="secondary-btn" disabled>
-              Current demo plan
-            </button>
-
+            <button class="secondary-btn" disabled>Current demo plan</button>
           </article>
 
           <article class="panel plan-card premium-plan">
-
             <span class="plan-label">PREMIUM EXPERIENCE</span>
             <h2>Premium</h2>
             <p>Explore the proposed premium features.</p>
@@ -828,10 +789,7 @@
               <li>Priority support concept</li>
             </ul>
 
-            <button class="primary-btn" disabled>
-              Coming soon
-            </button>
-
+            <button class="primary-btn" disabled>Coming soon</button>
           </article>
 
         </div>
@@ -1013,7 +971,6 @@
         </div>
 
         <article class="panel">
-
           <h3>Frequently asked questions</h3>
 
           <details class="faq-item">
@@ -1035,7 +992,6 @@
             <summary>When will live features be available?</summary>
             <p>Live features require the appropriate business, regulatory, provider, security and backend arrangements.</p>
           </details>
-
         </article>
 
         <article class="panel support-form-panel">
@@ -1060,9 +1016,7 @@
               required
             ></textarea>
 
-            <button class="primary-btn" type="submit">
-              Submit message
-            </button>
+            <button class="primary-btn" type="submit">Submit message</button>
 
             <p id="supportFeedback" class="form-message"></p>
 
@@ -1209,34 +1163,29 @@
 
     </div><!-- END CONTENT AREA -->
 
-    <!-- FOOTER -->
     <footer class="dashboard-footer">
-
       <span>© 2026 SMART INVESTING</span>
-
       <span>Every move starts with knowledge.</span>
-
-      <button data-page="reliability">
-        Platform status
-      </button>
-
+      <button data-page="reliability">Platform status</button>
     </footer>
 
   </main>
 
 </div>
 
-<!-- MOBILE SIDEBAR OVERLAY -->
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<!-- REQUIRED LIBRARIES -->
+<!-- LIBRARIES -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<!-- EXISTING DASHBOARD FUNCTIONALITY -->
+<!-- EXISTING DASHBOARD -->
 <script src="dashboard.js"></script>
 
-<!-- GLOBAL MARKETS EXPLORER -->
+<!-- GLOBAL MARKETS -->
 <script src="global-markets.js"></script>
+
+<!-- PREMIUM EXPERIENCE 2.0 -->
+<script src="premium-experience.js"></script>
 
 </body>
 </html>
