@@ -1,399 +1,696 @@
 
+/* =========================================
+   SMART INVESTING — DASHBOARD.JS
+   PART 1 OF 2
+   Front-end demo functionality only
+========================================= */
+
 document.addEventListener("DOMContentLoaded", () => {
-    const sidebar = document.querySelector(".sidebar");
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.querySelectorAll(".sidebar a[href^='#']");
-    const sections = document.querySelectorAll("main section[id]");
-    const breadcrumb = document.querySelector(".breadcrumb strong");
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
 
-    // DATE
-    const dateElement = document.getElementById("currentDate");
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
 
-    if (dateElement) {
-        dateElement.textContent = new Date().toLocaleDateString("en-IN", {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
-    }
+  /* =========================================
+     1. PAGE NAVIGATION
+  ========================================= */
 
-    // MOBILE SIDEBAR
-    function closeSidebar() {
-        sidebar?.classList.remove("open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-    }
+  const navLinks = $$("[data-page]");
+  const pages = $$(".page-section");
+  const pageTitle = $("#pageTitle");
 
-    if (menuToggle && sidebar) {
-        menuToggle.setAttribute("aria-expanded", "false");
-
-        menuToggle.addEventListener("click", (event) => {
-            event.stopPropagation();
-
-            const opened = sidebar.classList.toggle("open");
-            menuToggle.setAttribute("aria-expanded", String(opened));
-        });
-
-        document.addEventListener("click", (event) => {
-            if (
-                window.innerWidth <= 850 &&
-                sidebar.classList.contains("open") &&
-                !sidebar.contains(event.target) &&
-                !menuToggle.contains(event.target)
-            ) {
-                closeSidebar();
-            }
-        });
-
-        window.addEventListener("resize", () => {
-            if (window.innerWidth > 850) closeSidebar();
-        });
-    }
-
-    // NAVIGATION
-    function setActiveSection(id) {
-        if (!id) return;
-
-        navLinks.forEach((link) => {
-            const active = link.getAttribute("href") === `#${id}`;
-
-            link.classList.toggle("active", active);
-
-            if (active) {
-                link.setAttribute("aria-current", "page");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-        });
-
-        const activeLink = document.querySelector(
-            `.sidebar a[href="#${id}"]`
-        );
-
-        if (breadcrumb && activeLink) {
-            breadcrumb.textContent = activeLink.textContent.trim();
-        }
-    }
-
-    navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            const id = link.getAttribute("href").slice(1);
-            setActiveSection(id);
-            closeSidebar();
-        });
+  function showPage(pageName) {
+    pages.forEach(page => {
+      page.classList.toggle(
+        "active",
+        page.id === pageName
+      );
     });
 
-    function handleHash() {
-        const id = location.hash.slice(1);
-        const target = document.getElementById(id);
-
-        if (target) {
-            setActiveSection(id);
-
-            setTimeout(() => {
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }, 100);
-        }
-    }
-
-    window.addEventListener("hashchange", handleHash);
-
-    if (location.hash) handleHash();
-
-    // SCROLL NAVIGATION
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            const visible = entries
-                .filter(entry => entry.isIntersecting)
-                .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-            if (visible.length) {
-                setActiveSection(visible[0].target.id);
-            }
-        }, {
-            rootMargin: "-15% 0px -65% 0px",
-            threshold: [0, 0.1, 0.25, 0.5]
-        });
-
-        sections.forEach(section => observer.observe(section));
-    }
-
-    // PROFILE PREVIEW
-    const profileForm = document.getElementById("profileForm");
-    const profileName = document.getElementById("profileName");
-    const profilePhone = document.getElementById("profilePhone");
-    const profileCountry = document.getElementById("profileCountry");
-
-    const profileDisplayName = document.getElementById("profileDisplayName");
-    const profileAvatar = document.getElementById("profileAvatar");
-    const topbarName = document.getElementById("topbarName");
-    const topbarAvatar = document.getElementById("topbarAvatar");
-    const profileMessage = document.getElementById("profileMessage");
-
-    function updateProfilePreview() {
-        const name = profileName?.value.trim() || "Investor";
-        const initial = name.charAt(0).toUpperCase();
-
-        if (profileDisplayName) profileDisplayName.textContent = name;
-        if (topbarName) topbarName.textContent = name;
-        if (profileAvatar) profileAvatar.textContent = initial;
-        if (topbarAvatar) topbarAvatar.textContent = initial;
-    }
-
-    profileName?.addEventListener("input", updateProfilePreview);
-
-    profileForm?.addEventListener("submit", (event) => {
-        event.preventDefault();
-        updateProfilePreview();
-
-        if (profileMessage) {
-            profileMessage.textContent =
-                "Preview updated. Permanent saving requires backend integration.";
-        }
+    navLinks.forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.dataset.page === pageName
+      );
     });
 
-    [profilePhone, profileCountry].forEach(field => {
-        field?.addEventListener("input", () => {
-            if (profileMessage) {
-                profileMessage.textContent =
-                    "Changes are preview-only and are not saved permanently.";
-            }
-        });
-    });
+    if (pageTitle) {
+      const activeLink = navLinks.find(
+        link => link.dataset.page === pageName
+      );
 
-    // PORTFOLIO CHART - ILLUSTRATIVE DATA
-    const canvas = document.getElementById("portfolioChart");
-    const valueElement = document.getElementById("chartPortfolioValue");
-    const changeElement = document.getElementById("chartPortfolioChange");
-    const filterButtons = document.querySelectorAll(".chart-filter");
-
-    const chartData = {
-        "1D": [120000, 120500, 120200, 121000, 120800, 121500, 122000, 121700, 122500, 123000],
-        "1W": [117000, 118000, 117500, 119000, 118500, 120000, 119500, 121000, 122000, 125000],
-        "1M": [110000, 112000, 111000, 115000, 114000, 117000, 116000, 120000, 122000, 125000],
-        "1Y": [90000, 94000, 92000, 98000, 100000, 103000, 107000, 105000, 115000, 125000]
-    };
-
-    const chartLabels = {
-        "1D": ["9 AM", "10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM", "4 PM", "5 PM", "6 PM"],
-        "1W": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "", ""],
-        "1M": ["Week 1", "", "Week 2", "", "Week 3", "", "Week 4", "", "", ""],
-        "1Y": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Dec"]
-    };
-
-    let currentRange = "1D";
-    let animationFrame = null;
-
-    function drawChart(range) {
-        if (!canvas) return;
-
-        const context = canvas.getContext("2d");
-        const rect = canvas.getBoundingClientRect();
-
-        if (!rect.width || !rect.height) return;
-
-        const ratio = Math.max(1, window.devicePixelRatio || 1);
-
-        canvas.width = rect.width * ratio;
-        canvas.height = rect.height * ratio;
-
-        context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-        const width = rect.width;
-        const height = rect.height;
-        const data = chartData[range];
-
-        const padding = {
-            top: 18,
-            right: 12,
-            bottom: 30,
-            left: 12
-        };
-
-        const chartWidth = width - padding.left - padding.right;
-        const chartHeight = height - padding.top - padding.bottom;
-
-        const min = Math.min(...data) - 5000;
-        const max = Math.max(...data) + 5000;
-
-        const x = index =>
-            padding.left + (index / (data.length - 1)) * chartWidth;
-
-        const y = value =>
-            padding.top + ((max - value) / (max - min)) * chartHeight;
-
-        context.clearRect(0, 0, width, height);
-
-        // GRID
-        context.strokeStyle = "rgba(255,255,255,0.07)";
-        context.lineWidth = 1;
-
-        for (let i = 0; i < 4; i++) {
-            const lineY = padding.top + (chartHeight / 3) * i;
-
-            context.beginPath();
-            context.moveTo(padding.left, lineY);
-            context.lineTo(width - padding.right, lineY);
-            context.stroke();
-        }
-
-        // AREA
-        const gradient = context.createLinearGradient(
-            0, padding.top, 0, height - padding.bottom
-        );
-
-        gradient.addColorStop(0, "rgba(128,101,237,0.32)");
-        gradient.addColorStop(1, "rgba(128,101,237,0)");
-
-        context.beginPath();
-        data.forEach((value, index) => {
-            if (index === 0) {
-                context.moveTo(x(index), y(value));
-            } else {
-                context.lineTo(x(index), y(value));
-            }
-        });
-
-        context.lineTo(x(data.length - 1), height - padding.bottom);
-        context.lineTo(x(0), height - padding.bottom);
-        context.closePath();
-
-        context.fillStyle = gradient;
-        context.fill();
-
-        // LINE
-        context.beginPath();
-
-        data.forEach((value, index) => {
-            if (index === 0) {
-                context.moveTo(x(index), y(value));
-            } else {
-                context.lineTo(x(index), y(value));
-            }
-        });
-
-        context.strokeStyle = "#9a83ff";
-        context.lineWidth = 2.5;
-        context.lineJoin = "round";
-        context.lineCap = "round";
-        context.stroke();
-
-        // LAST POINT
-        const lastX = x(data.length - 1);
-        const lastY = y(data[data.length - 1]);
-
-        context.beginPath();
-        context.arc(lastX, lastY, 4, 0, Math.PI * 2);
-        context.fillStyle = "#ffffff";
-        context.fill();
-
-        context.beginPath();
-        context.arc(lastX, lastY, 8, 0, Math.PI * 2);
-        context.strokeStyle = "rgba(154,131,255,0.55)";
-        context.lineWidth = 2;
-        context.stroke();
-
-        // LABELS
-        context.fillStyle = "#8992a8";
-        context.font = "10px DM Sans";
-        context.textAlign = "center";
-
-        chartLabels[range].forEach((label, index) => {
-            if (label) {
-                context.fillText(
-                    label,
-                    x(index),
-                    height - 9
-                );
-            }
-        });
-
-        const first = data[0];
-        const last = data[data.length - 1];
-        const difference = last - first;
-        const percentage = (difference / first) * 100;
-
-        if (valueElement) {
-            valueElement.textContent = last.toLocaleString("en-IN", {
-                style: "currency",
-                currency: "INR",
-                maximumFractionDigits: 2
-            });
-        }
-
-        if (changeElement) {
-            const sign = difference >= 0 ? "+" : "";
-
-            changeElement.innerHTML =
-                `${sign}${percentage.toFixed(2)}% <span>Illustrative data</span>`;
-        }
+      pageTitle.textContent = activeLink
+        ? activeLink.textContent.trim()
+        : "Dashboard";
     }
 
-    function selectRange(range) {
-        if (!chartData[range]) return;
+    closeMobileSidebar();
 
-        currentRange = range;
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
 
-        filterButtons.forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.range === range
-            );
-        });
+  navLinks.forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
 
-        if (animationFrame) {
-            cancelAnimationFrame(animationFrame);
-        }
+      const pageName = link.dataset.page;
 
-        let frame = 0;
+      if (pageName) {
+        showPage(pageName);
+      }
+    });
+  });
 
-        function animate() {
-            frame++;
+  /* =========================================
+     2. MOBILE SIDEBAR
+  ========================================= */
 
-            drawChart(range);
+  const menuToggle = $("#menuToggle");
+  const sidebar = $(".sidebar");
+  const sidebarOverlay = $("#sidebarOverlay");
 
-            if (frame < 8) {
-                animationFrame = requestAnimationFrame(animate);
+  function openMobileSidebar() {
+    sidebar?.classList.add("open");
+    sidebarOverlay?.classList.add("show");
+    document.body.classList.add("sidebar-open");
+  }
+
+  function closeMobileSidebar() {
+    sidebar?.classList.remove("open");
+    sidebarOverlay?.classList.remove("show");
+    document.body.classList.remove("sidebar-open");
+  }
+
+  menuToggle?.addEventListener(
+    "click",
+    openMobileSidebar
+  );
+
+  sidebarOverlay?.addEventListener(
+    "click",
+    closeMobileSidebar
+  );
+
+  /* =========================================
+     3. GLOBAL SEARCH
+  ========================================= */
+
+  const searchToggle = $("#searchToggle");
+  const searchPanel = $("#searchPanel");
+  const globalSearch = $("#globalSearch");
+  const searchResults = $("#searchResults");
+
+  const searchablePages = [
+    { name: "Overview", page: "overviewPage" },
+    { name: "Markets", page: "marketsPage" },
+    { name: "Portfolio", page: "portfolioPage" },
+    { name: "Watchlist", page: "watchlistPage" },
+    { name: "Activity", page: "activityPage" },
+    { name: "Notifications", page: "notificationsPage" },
+    { name: "Market News", page: "newsPage" },
+    { name: "Reports", page: "reportsPage" },
+    { name: "Membership", page: "membershipPage" },
+    { name: "Security Centre", page: "securityPage" },
+    { name: "Privacy Centre", page: "privacyPage" },
+    { name: "Settings", page: "settingsPage" },
+    { name: "Help & Support", page: "supportPage" }
+  ];
+
+  searchToggle?.addEventListener("click", () => {
+    searchPanel?.classList.toggle("show");
+
+    if (searchPanel?.classList.contains("show")) {
+      globalSearch?.focus();
+    }
+  });
+
+  globalSearch?.addEventListener("input", () => {
+    const query = globalSearch.value
+      .trim()
+      .toLowerCase();
+
+    if (!searchResults) return;
+
+    searchResults.innerHTML = "";
+
+    if (!query) {
+      searchResults.innerHTML =
+        '<p class="search-empty">Search pages and dashboard sections.</p>';
+      return;
+    }
+
+    const matches = searchablePages.filter(item =>
+      item.name.toLowerCase().includes(query)
+    );
+
+    if (!matches.length) {
+      searchResults.innerHTML =
+        '<p class="search-empty">No matching pages found.</p>';
+      return;
+    }
+
+    matches.forEach(item => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "search-result";
+      button.textContent = item.name;
+
+      button.addEventListener("click", () => {
+        showPage(item.page);
+        searchPanel?.classList.remove("show");
+        globalSearch.value = "";
+        searchResults.innerHTML = "";
+      });
+
+      searchResults.appendChild(button);
+    });
+  });
+
+  /* =========================================
+     4. NOTIFICATION PANEL
+  ========================================= */
+
+  const notificationToggle = $("#notificationToggle");
+  const notificationPanel = $("#notificationPanel");
+  const notificationClose = $("#notificationClose");
+
+  notificationToggle?.addEventListener("click", () => {
+    notificationPanel?.classList.toggle("show");
+  });
+
+  notificationClose?.addEventListener("click", () => {
+    notificationPanel?.classList.remove("show");
+  });
+
+  document.addEventListener("click", event => {
+    if (
+      notificationPanel &&
+      notificationToggle &&
+      !notificationPanel.contains(event.target) &&
+      !notificationToggle.contains(event.target)
+    ) {
+      notificationPanel.classList.remove("show");
+    }
+  });
+
+  /* =========================================
+     5. DEMO PORTFOLIO CHART
+  ========================================= */
+
+  const chartCanvas = $("#portfolioChart");
+
+  const chartRanges = {
+    "1D": [125000, 125150, 124950, 125300, 125180, 125520, 125410, 125800],
+    "1W": [121000, 122000, 121600, 123100, 122700, 124000, 125800],
+    "1M": [116000, 117500, 118200, 117800, 120000, 122500, 121900, 125800],
+    "6M": [108000, 110000, 112500, 111000, 115000, 118000, 121000, 125800],
+    "1Y": [95000, 99000, 102000, 100000, 108000, 112000, 119000, 125800],
+    "ALL": [80000, 85000, 91000, 95000, 103000, 110000, 118000, 125800]
+  };
+
+  let portfolioChart = null;
+
+  function drawPortfolioChart(range = "1D") {
+    if (!chartCanvas) return;
+
+    if (typeof Chart === "undefined") {
+      console.warn(
+        "Chart.js is not loaded. Add its CDN script in dashboard.html."
+      );
+      return;
+    }
+
+    const values = chartRanges[range] || chartRanges["1D"];
+
+    const labels = values.map((_, index) =>
+      `Point ${index + 1}`
+    );
+
+    if (portfolioChart) {
+      portfolioChart.destroy();
+    }
+
+    portfolioChart = new Chart(chartCanvas, {
+      type: "line",
+
+      data: {
+        labels,
+
+        datasets: [{
+          label: "Sample portfolio value",
+          data: values,
+          borderColor: "#9875ff",
+          backgroundColor: "rgba(152,117,255,0.12)",
+          borderWidth: 3,
+          fill: true,
+          tension: 0.4,
+          pointRadius: 0,
+          pointHoverRadius: 5
+        }]
+      },
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        interaction: {
+          intersect: false,
+          mode: "index"
+        },
+
+        plugins: {
+          legend: {
+            display: false
+          },
+
+          tooltip: {
+            backgroundColor: "#151b2d",
+            titleColor: "#ffffff",
+            bodyColor: "#c9cde0",
+            padding: 12,
+
+            callbacks: {
+              label: context =>
+                " ₹" + context.parsed.y.toLocaleString("en-IN")
             }
+          }
+        },
+
+        scales: {
+          x: {
+            display: false,
+            grid: {
+              display: false
+            }
+          },
+
+          y: {
+            grid: {
+              color: "rgba(255,255,255,0.06)"
+            },
+
+            ticks: {
+              color: "#929bb0",
+
+              callback: value =>
+                "₹" + Number(value).toLocaleString("en-IN")
+            }
+          }
         }
-
-        animate();
-    }
-
-    filterButtons.forEach(button => {
-        button.addEventListener("click", () => {
-            selectRange(button.dataset.range);
-        });
+      }
     });
+  }
 
-    if (canvas) {
-        selectRange(currentRange);
+  $$(".chart-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      $$(".chart-filter").forEach(item =>
+        item.classList.remove("active")
+      );
 
-        window.addEventListener("resize", () => {
-            drawChart(currentRange);
-        });
-    }
+      button.classList.add("active");
 
-    // NOTIFICATIONS
-    const notificationButton = document.querySelector(".icon-button");
-
-    notificationButton?.addEventListener("click", () => {
-        alert("You have no new notifications.");
+      drawPortfolioChart(button.dataset.range);
     });
+  });
 
-    // LOGOUT PREVIEW
-    const logoutButton = document.getElementById("logoutBtn");
+  drawPortfolioChart("1D");
 
-    logoutButton?.addEventListener("click", event => {
-        event.preventDefault();
+  /* =========================================
+     6. DEMO DATA LABEL
+  ========================================= */
 
-        if (confirm("Are you sure you want to log out?")) {
-            window.location.href = "index.html";
-        }
-    });
+  const demoLabels = $$(".demo-label");
 
-    updateProfilePreview();
+  demoLabels.forEach(label => {
+    label.textContent = "DEMO";
+  });
+
+  console.log(
+ 
+  );
 });
+
+
+
+/* =========================================
+  
+========================================= */
+
+/* =========================================
+   7. MARKET CATEGORY FILTERS
+========================================= */
+
+const marketCategoryButtons =
+  document.querySelectorAll("[data-category]");
+
+const marketRows =
+  document.querySelectorAll("[data-market-category]");
+
+marketCategoryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const category = button.dataset.category;
+
+    marketCategoryButtons.forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    marketRows.forEach(row => {
+      const matches =
+        category === "all" ||
+        row.dataset.marketCategory === category;
+
+      row.style.display = matches ? "" : "none";
+    });
+  });
+});
+
+
+/* =========================================
+   8. MARKET SEARCH
+========================================= */
+
+const marketSearch =
+  document.querySelector("#marketSearch");
+
+marketSearch?.addEventListener("input", () => {
+  const query = marketSearch.value
+    .trim()
+    .toLowerCase();
+
+  document.querySelectorAll("[data-market-category]")
+    .forEach(row => {
+      const matches =
+        row.textContent.toLowerCase().includes(query);
+
+      row.style.display = matches ? "" : "none";
+    });
+});
+
+
+/* =========================================
+   9. MARKET SORTING
+========================================= */
+
+const marketSort =
+  document.querySelector("#marketSort");
+
+marketSort?.addEventListener("change", () => {
+  const tableBody =
+    document.querySelector("#marketTableBody");
+
+  if (!tableBody) return;
+
+  const rows = [
+    ...tableBody.querySelectorAll("tr")
+  ];
+
+  const sortType = marketSort.value;
+
+  rows.sort((a, b) => {
+    if (sortType === "name") {
+      return a.textContent.localeCompare(b.textContent);
+    }
+
+    if (sortType === "price") {
+      return getNumericValue(a) - getNumericValue(b);
+    }
+
+    return 0;
+  });
+
+  rows.forEach(row => tableBody.appendChild(row));
+});
+
+function getNumericValue(row) {
+  const match = row.textContent.match(
+    /[\d,]+(?:\.\d+)?/
+  );
+
+  return match
+    ? Number(match[0].replace(/,/g, ""))
+    : 0;
+}
+
+
+/* =========================================
+   10. WATCHLIST
+========================================= */
+
+const watchlistButtons =
+  document.querySelectorAll(".watchlist-toggle");
+
+watchlistButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const isAdded =
+      button.classList.toggle("added");
+
+    button.textContent = isAdded
+      ? "★ Added"
+      : "☆ Add";
+
+    button.setAttribute(
+      "aria-pressed",
+      String(isAdded)
+    );
+
+    showDashboardToast(
+      isAdded
+        ? "Added to demo watchlist"
+        : "Removed from demo watchlist"
+    );
+  });
+});
+
+
+/* =========================================
+   11. QUICK ACCESS BUTTONS
+========================================= */
+
+document.querySelectorAll("[data-open-page]")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const pageName = button.dataset.openPage;
+
+      const target = document.querySelector(
+        `[data-page="${pageName}"]`
+      );
+
+      target?.click();
+    });
+  });
+
+
+/* =========================================
+   12. DEMO PRICE ALERTS
+========================================= */
+
+const alertButtons =
+  document.querySelectorAll(".create-alert");
+
+alertButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    showDashboardToast(
+      "Demo alert created. No live market monitoring is connected."
+    );
+  });
+});
+
+
+/* =========================================
+   13. REPORT DOWNLOAD
+========================================= */
+
+const reportDownload =
+  document.querySelector("#downloadReport");
+
+reportDownload?.addEventListener("click", () => {
+  const report = [
+    "SMART INVESTING",
+    "ILLUSTRATIVE DEMO REPORT",
+    "",
+    "This report contains sample data only.",
+    "It is not a real portfolio statement.",
+    "",
+    "Sample portfolio value: INR 125000",
+    "Sample change: +4.17%",
+    "",
+    "No live market data or real transactions are included."
+  ].join("\n");
+
+  const blob = new Blob(
+    [report],
+    { type: "text/plain" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "smart-investing-demo-report.txt";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+
+  showDashboardToast("Demo report downloaded.");
+});
+
+
+/* =========================================
+   14. SUPPORT FORM
+========================================= */
+
+const supportForm =
+  document.querySelector("#supportForm");
+
+supportForm?.addEventListener("submit", event => {
+  event.preventDefault();
+
+  showDashboardToast(
+    "Demo only: support message was not sent to a server."
+  );
+
+  supportForm.reset();
+});
+
+
+/* =========================================
+   15. SETTINGS
+========================================= */
+
+const themeToggle =
+  document.querySelector("#themeToggle");
+
+themeToggle?.addEventListener("change", () => {
+  showDashboardToast(
+    "Theme preference control is currently a demo."
+  );
+});
+
+
+/* =========================================
+   16. PROFILE EDIT
+========================================= */
+
+const profileForm =
+  document.querySelector("#profileForm");
+
+profileForm?.addEventListener("submit", event => {
+  event.preventDefault();
+
+  showDashboardToast(
+    "Demo only: profile changes were not saved."
+  );
+});
+
+
+/* =========================================
+   17. PASSWORD / SECURITY FEEDBACK
+========================================= */
+
+document.querySelectorAll(".security-action")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      showDashboardToast(
+        "Security settings require backend authentication."
+      );
+    });
+  });
+
+
+/* =========================================
+   18. NOTIFICATION READ STATUS
+========================================= */
+
+document.querySelectorAll(".mark-read")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const notification =
+        button.closest(".notification-item");
+
+      notification?.classList.add("read");
+
+      button.textContent = "Read";
+      button.disabled = true;
+    });
+  });
+
+
+/* =========================================
+   19. MEMBERSHIP BUTTONS
+========================================= */
+
+document.querySelectorAll(".membership-action")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      showDashboardToast(
+        "Membership checkout is not connected yet."
+      );
+    });
+  });
+
+
+/* =========================================
+   20. TOAST MESSAGE SYSTEM
+========================================= */
+
+function showDashboardToast(message) {
+  let toast = document.querySelector(
+    "#dashboardToast"
+  );
+
+  if (!toast) {
+    toast = document.createElement("div");
+
+    toast.id = "dashboardToast";
+    toast.className = "dashboard-toast";
+
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(window.dashboardToastTimer);
+
+  window.dashboardToastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+
+/* =========================================
+   21. FOOTER YEAR
+========================================= */
+
+const footerYear =
+  document.querySelector("#footerYear");
+
+if (footerYear) {
+  footerYear.textContent =
+    new Date().getFullYear();
+}
+
+
+/* =========================================
+   22. INITIAL DEMO STATUS
+========================================= */
+
+document.querySelectorAll("[data-demo-status]")
+  .forEach(element => {
+    element.textContent = "Demo Mode";
+  });
+
+console.log(
+  "SMART INVESTING dashboard fully initialized."
+);
