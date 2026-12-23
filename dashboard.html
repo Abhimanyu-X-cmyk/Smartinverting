@@ -1,25 +1,772 @@
 
-<div class="portfolio-chart">
-    <div class="chart-top">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="SMART INVESTING financial workspace">
+  <title>SMART INVESTING | Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#overview">
+      <span class="brand-icon">S</span>
+      <span>SMART<span>INVESTING</span></span>
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-page="overview">⌂ <span>Overview</span></button>
+      <button class="nav-item" data-page="markets">◈ <span>Markets</span></button>
+      <button class="nav-item" data-page="portfolio">▤ <span>Portfolio</span></button>
+      <button class="nav-item" data-page="watchlist">☆ <span>Watchlist</span></button>
+      <button class="nav-item" data-page="activity">↗ <span>Activity & Orders</span></button>
+    </nav>
+
+    <div class="sidebar-label">PERSONAL</div>
+
+    <nav class="navigation">
+      <button class="nav-item" data-page="notifications">♧ <span>Notifications</span><i class="nav-count">3</i></button>
+      <button class="nav-item" data-page="news">▧ <span>Market News</span></button>
+      <button class="nav-item" data-page="reports">▤ <span>Reports</span></button>
+    </nav>
+
+    <div class="sidebar-label">ACCOUNT</div>
+
+    <nav class="navigation">
+      <button class="nav-item" data-page="membership">✧ <span>Membership</span></button>
+      <button class="nav-item" data-page="security">⬡ <span>Security Centre</span></button>
+      <button class="nav-item" data-page="privacy">◇ <span>Privacy Centre</span></button>
+      <button class="nav-item" data-page="settings">⚙ <span>Settings</span></button>
+      <button class="nav-item" data-page="support">? <span>Help & Support</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="membership-mini">
+        <span class="premium-icon">✦</span>
+        <strong>SMART Premium</strong>
+        <small>Explore membership benefits</small>
+        <button data-page="membership">Explore plans →</button>
+      </div>
+
+      <button class="profile-mini" data-page="profile">
+        <span class="avatar">U</span>
+        <span><strong id="sidebarUserName">User Account</strong><small>Personal account</small></span>
+        <span>···</span>
+      </button>
+
+      <button class="logout-btn" id="logoutBtn">↪ Sign out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-area">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
         <div>
-            <span class="chart-label">Portfolio Value (sample)</span>
-            <h2 id="chartPortfolioValue">₹1,25,000.00</h2>
-            <p id="chartPortfolioChange">+4.17% <span>Illustrative data</span></p>
+          <span class="breadcrumb">SMART INVESTING / WORKSPACE</span>
+          <h2 id="pageTitle">Overview</h2>
         </div>
+      </div>
 
-        <div class="chart-filters">
-            <button class="chart-filter active" data-range="1D">1D</button>
-            <button class="chart-filter" data-range="1W">1W</button>
-            <button class="chart-filter" data-range="1M">1M</button>
-            <button class="chart-filter" data-range="1Y">1Y</button>
-        </div>
+      <div class="topbar-actions">
+        <button class="search-trigger" id="searchTrigger">⌕ <span>Search markets...</span><kbd>⌘ K</kbd></button>
+        <button class="icon-button" data-page="notifications" aria-label="Notifications">♧<i></i></button>
+        <button class="avatar top-avatar" data-page="profile">U</button>
+      </div>
+    </header>
+
+    <!-- GLOBAL SEARCH -->
+    <div class="search-panel hidden" id="searchPanel">
+      <input id="globalSearch" type="search" placeholder="Search markets, assets and sections...">
+      <div id="searchResults" class="search-results">
+        <p>Search across SMART INVESTING.</p>
+      </div>
     </div>
 
-    <div class="chart-canvas-wrap">
-        <canvas id="portfolioChart" aria-label="Illustrative portfolio performance chart"></canvas>
-    </div>
+    <div class="content-area">
 
-    <p class="chart-disclaimer">
-        Illustrative sample data only. Not live prices or actual portfolio performance.
-    </p>
+      <!-- OVERVIEW -->
+      <section class="page-section active" id="page-overview">
+
+        <div class="welcome-row">
+          <div>
+            <span class="eyebrow">YOUR FINANCIAL WORKSPACE</span>
+            <h1>Welcome back, <span id="welcomeName">Investor</span> ✦</h1>
+            <p>Here's your financial workspace overview.</p>
+          </div>
+          <div class="date-display" id="currentDate"></div>
+        </div>
+
+        <div class="notice-banner">
+          <span>ⓘ</span>
+          <div>
+            <strong>Demo environment</strong>
+            <p>Displayed balances and market figures are illustrative sample data, not actual holdings or live prices.</p>
+          </div>
+          <button class="notice-close" aria-label="Dismiss notice">×</button>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="summary-grid">
+
+          <article class="summary-card featured-card">
+            <div class="card-heading">
+              <span>Sample Portfolio Value</span>
+              <span class="card-symbol">◈</span>
+            </div>
+            <h2>₹1,25,000.00</h2>
+            <div class="card-foot">
+              <span class="positive">+4.17%</span>
+              <span>Illustrative change</span>
+            </div>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-heading">
+              <span>Sample Invested Amount</span>
+              <span class="card-symbol">▤</span>
+            </div>
+            <h2>₹1,20,000.00</h2>
+            <div class="card-foot"><span>Demo value</span></div>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-heading">
+              <span>Sample Day Change</span>
+              <span class="card-symbol">↗</span>
+            </div>
+            <h2 class="positive">+₹1,250.00</h2>
+            <div class="card-foot"><span>Illustrative only</span></div>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-heading">
+              <span>Watchlist Assets</span>
+              <span class="card-symbol">☆</span>
+            </div>
+            <h2 id="watchlistCount">0</h2>
+            <div class="card-foot"><span>Saved locally in this demo</span></div>
+          </article>
+
+        </div>
+
+        <!-- CHART AND ALLOCATION -->
+        <div class="dashboard-grid">
+
+          <article class="panel portfolio-chart">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">PORTFOLIO ANALYTICS</span>
+                <h3>Portfolio performance</h3>
+                <p>Illustrative portfolio history</p>
+              </div>
+              <button class="secondary-btn" data-page="portfolio">View details →</button>
+            </div>
+
+            <div class="chart-value">
+              <strong>₹1,25,000</strong>
+              <span class="positive">+4.17%</span>
+            </div>
+
+            <div class="chart-filters">
+              <button class="chart-filter active" data-range="1D">1D</button>
+              <button class="chart-filter" data-range="1W">1W</button>
+              <button class="chart-filter" data-range="1M">1M</button>
+              <button class="chart-filter" data-range="6M">6M</button>
+              <button class="chart-filter" data-range="1Y">1Y</button>
+              <button class="chart-filter" data-range="ALL">ALL</button>
+            </div>
+
+            <div class="chart-canvas-wrap">
+              <canvas id="portfolioChart" aria-label="Illustrative portfolio chart"></canvas>
+            </div>
+
+            <p class="disclaimer">Illustrative sample data only. Not live prices or actual portfolio performance.</p>
+          </article>
+
+          <article class="panel allocation-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">ASSET ALLOCATION</span>
+                <h3>Portfolio breakdown</h3>
+              </div>
+            </div>
+
+            <div class="allocation-visual">
+              <div class="allocation-donut">
+                <div><strong>100%</strong><small>Sample</small></div>
+              </div>
+            </div>
+
+            <div class="allocation-list">
+              <div><span class="legend purple"></span> Indian Stocks <strong>45%</strong></div>
+              <div><span class="legend blue"></span> Mutual Funds <strong>25%</strong></div>
+              <div><span class="legend cyan"></span> Gold & Silver <strong>15%</strong></div>
+              <div><span class="legend orange"></span> Other Assets <strong>15%</strong></div>
+            </div>
+
+            <p class="disclaimer">Illustrative allocation, not actual holdings.</p>
+          </article>
+
+        </div>
+
+        <!-- MARKET TICKER -->
+        <article class="panel market-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">MARKET OVERVIEW</span>
+              <h3>Market watch</h3>
+            </div>
+            <button class="secondary-btn" data-page="markets">Explore markets →</button>
+          </div>
+
+          <div class="ticker-grid" id="marketTicker"></div>
+          <p class="disclaimer">Sample market values. Live market data is not connected.</p>
+        </article>
+
+        <!-- QUICK ACCESS -->
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">QUICK ACCESS</span>
+            <h3>Your workspace</h3>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button class="quick-card" data-page="markets">
+            <span>◈</span><strong>Explore Markets</strong>
+            <small>Browse investment categories</small>
+          </button>
+
+          <button class="quick-card" data-page="watchlist">
+            <span>☆</span><strong>My Watchlist</strong>
+            <small>Track saved assets</small>
+          </button>
+
+          <button class="quick-card" data-page="reports">
+            <span>▤</span><strong>Reports</strong>
+            <small>View demo reports</small>
+          </button>
+
+          <button class="quick-card" data-page="news">
+            <span>▧</span><strong>Market News</strong>
+            <small>Explore market updates</small>
+          </button>
+        </div>
+
+        <!-- NEWS PREVIEW -->
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">STAY INFORMED</span>
+              <h3>Market insights</h3>
+            </div>
+            <button class="secondary-btn" data-page="news">View all →</button>
+          </div>
+          <div id="overviewNews" class="news-list"></div>
+        </article>
+
+      </section>
+
+      <!-- MARKETS -->
+      <section class="page-section" id="page-markets">
+
+        <div class="section-intro">
+          <span class="eyebrow">DISCOVER INVESTMENTS</span>
+          <h1>Explore markets</h1>
+          <p>Browse market categories and learn about available investment products.</p>
+        </div>
+
+        <div class="market-category-grid" id="marketCategories">
+          <button class="category-card active" data-category="All">All Markets</button>
+          <button class="category-card" data-category="Indian Stocks">Indian Stocks</button>
+          <button class="category-card" data-category="NIFTY 50">NIFTY 50</button>
+          <button class="category-card" data-category="SENSEX">SENSEX</button>
+          <button class="category-card" data-category="BANK NIFTY">BANK NIFTY</button>
+          <button class="category-card" data-category="Gold">Gold</button>
+          <button class="category-card" data-category="Silver">Silver</button>
+          <button class="category-card" data-category="Mutual Funds">Mutual Funds</button>
+          <button class="category-card" data-category="ETFs">ETFs</button>
+          <button class="category-card" data-category="Government Bonds">Government Bonds</button>
+          <button class="category-card" data-category="Corporate Bonds">Corporate Bonds</button>
+          <button class="category-card" data-category="Currency">Currency</button>
+          <button class="category-card" data-category="Commodities">Commodities</button>
+          <button class="category-card" data-category="International Stocks">International Stocks</button>
+        </div>
+
+        <article class="panel">
+          <div class="market-tools">
+            <input id="marketSearch" type="search" placeholder="Search assets...">
+
+            <select id="marketSort" aria-label="Sort market assets">
+              <option value="name">Sort by name</option>
+              <option value="price">Sort by price</option>
+              <option value="change">Sort by movement</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Category</th>
+                  <th>Sample value</th>
+                  <th>Change</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="marketTableBody"></tbody>
+            </table>
+          </div>
+
+          <p class="disclaimer">All market figures are sample data. Indices are benchmarks, not directly purchasable assets.</p>
+        </article>
+
+        <div id="assetDetail" class="panel hidden"></div>
+
+      </section>
+
+
+      <!-- PORTFOLIO -->
+      <section class="page-section" id="page-portfolio">
+        <div class="section-intro">
+          <span class="eyebrow">YOUR ASSETS</span>
+          <h1>Portfolio</h1>
+          <p>Review your illustrative portfolio overview and allocation.</p>
+        </div>
+
+        <div class="notice-banner">
+          <span>ⓘ</span>
+          <div>
+            <strong>Sample portfolio</strong>
+            <p>No actual investments or holdings are connected to this dashboard.</p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card"><span>Sample portfolio value</span><h2>₹1,25,000</h2></article>
+          <article class="summary-card"><span>Sample invested amount</span><h2>₹1,20,000</h2></article>
+          <article class="summary-card"><span>Illustrative change</span><h2 class="positive">+4.17%</h2></article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow">ALLOCATION</span><h3>Asset breakdown</h3></div>
+          </div>
+          <div class="allocation-list">
+            <div><span class="legend purple"></span> Indian Stocks <strong>45%</strong></div>
+            <div><span class="legend blue"></span> Mutual Funds <strong>25%</strong></div>
+            <div><span class="legend cyan"></span> Gold & Silver <strong>15%</strong></div>
+            <div><span class="legend orange"></span> Other Assets <strong>15%</strong></div>
+          </div>
+          <p class="disclaimer">Illustrative allocation only.</p>
+        </article>
+      </section>
+
+      <!-- WATCHLIST -->
+      <section class="page-section" id="page-watchlist">
+        <div class="section-intro">
+          <span class="eyebrow">TRACK YOUR INTERESTS</span>
+          <h1>My Watchlist</h1>
+          <p>Keep an eye on assets you want to follow.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div><h3>Saved assets</h3><p>Your locally saved demo watchlist</p></div>
+          </div>
+          <div id="watchlistItems" class="watchlist-list">
+            <p class="empty-state">Your watchlist is empty. Explore markets to add assets.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="page-section" id="page-activity">
+        <div class="section-intro">
+          <span class="eyebrow">ACCOUNT HISTORY</span>
+          <h1>Activity & Orders</h1>
+          <p>Review activity in your SMART INVESTING demo workspace.</p>
+        </div>
+
+        <div class="notice-banner">
+          <span>ⓘ</span>
+          <div>
+            <strong>Demo mode — no real orders</strong>
+            <p>Order placement, deposits and withdrawals are not enabled. No customer funds are handled here.</p>
+          </div>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Recent activity</h3></div>
+          <div id="activityList" class="activity-list">
+            <p class="empty-state">No demo activity yet.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="page-section" id="page-notifications">
+        <div class="section-intro">
+          <span class="eyebrow">UPDATES</span>
+          <h1>Notifications</h1>
+          <p>Important information and workspace updates.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h3>Recent notifications</h3>
+            <button class="secondary-btn" id="markAllRead">Mark all as read</button>
+          </div>
+          <div id="notificationList" class="notification-list">
+            <div class="notification-item">
+              <span class="notification-dot"></span>
+              <div><strong>Welcome to SMART INVESTING</strong><p>Your demo workspace is ready.</p><small>Just now</small></div>
+            </div>
+            <div class="notification-item">
+              <span class="notification-dot"></span>
+              <div><strong>Market data notice</strong><p>Displayed market values are illustrative sample figures.</p><small>Today</small></div>
+            </div>
+            <div class="notification-item">
+              <span class="notification-dot"></span>
+              <div><strong>Explore your dashboard</strong><p>Visit Markets and Watchlist to explore the interface.</p><small>Today</small></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- MARKET NEWS -->
+      <section class="page-section" id="page-news">
+        <div class="section-intro">
+          <span class="eyebrow">STAY INFORMED</span>
+          <h1>Market News</h1>
+          <p>Read educational market insights and updates.</p>
+        </div>
+
+        <div class="notice-banner">
+          <span>ⓘ</span>
+          <div>
+            <strong>News preview</strong>
+            <p>News cards are demonstration content until a verified news provider is connected.</p>
+          </div>
+        </div>
+
+        <article class="panel">
+          <div id="newsFeed" class="news-list">
+            <div class="news-item">
+              <span class="news-tag">EDUCATION</span>
+              <h3>Understanding stock market indices</h3>
+              <p>Learn how benchmarks such as NIFTY 50 and SENSEX represent groups of listed companies.</p>
+            </div>
+            <div class="news-item">
+              <span class="news-tag">BASICS</span>
+              <h3>What are mutual funds?</h3>
+              <p>An introductory overview of pooled investment products and how they work.</p>
+            </div>
+            <div class="news-item">
+              <span class="news-tag">LEARNING</span>
+              <h3>Understanding bonds</h3>
+              <p>Explore the basic differences between government and corporate bonds.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page-section" id="page-reports">
+        <div class="section-intro">
+          <span class="eyebrow">YOUR DOCUMENTS</span>
+          <h1>Reports</h1>
+          <p>Explore downloadable sample reports from your demo workspace.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Available reports</h3></div>
+          <div class="report-row">
+            <div><strong>Sample Portfolio Report</strong><p>Illustrative portfolio summary</p></div>
+            <button class="primary-btn" id="downloadReport">Download sample report</button>
+          </div>
+          <p class="disclaimer">This report contains demonstration figures, not actual account or investment records.</p>
+        </article>
+      </section>
+
+      <!-- MEMBERSHIP -->
+      <section class="page-section" id="page-membership">
+        <div class="section-intro">
+          <span class="eyebrow">MEMBERSHIP</span>
+          <h1>Choose your experience</h1>
+          <p>Explore the planned SMART INVESTING membership experience.</p>
+        </div>
+
+        <div class="membership-grid">
+          <article class="panel plan-card">
+            <span class="plan-label">STARTER</span>
+            <h2>Free</h2>
+            <p>Explore the basic workspace.</p>
+            <ul>
+              <li>Dashboard access</li>
+              <li>Market category browsing</li>
+              <li>Basic watchlist interface</li>
+              <li>Educational content</li>
+            </ul>
+            <button class="secondary-btn" disabled>Current demo plan</button>
+          </article>
+
+          <article class="panel plan-card premium-plan">
+            <span class="plan-label">PREMIUM EXPERIENCE</span>
+            <h2>Premium</h2>
+            <p>Explore the proposed premium features.</p>
+            <ul>
+              <li>Advanced analytics interface</li>
+              <li>Expanded watchlist tools</li>
+              <li>Advanced chart layouts</li>
+              <li>Enhanced reports interface</li>
+              <li>Priority support concept</li>
+            </ul>
+            <button class="primary-btn" disabled>Coming soon</button>
+          </article>
+        </div>
+        <p class="disclaimer">Membership plans are presentation-only. No payments or subscriptions are enabled.</p>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="page-section" id="page-security">
+        <div class="section-intro">
+          <span class="eyebrow">ACCOUNT PROTECTION</span>
+          <h1>Security Centre</h1>
+          <p>Review security features planned for your account.</p>
+        </div>
+
+        <article class="panel settings-list">
+          <div class="setting-row">
+            <div><strong>Password protection</strong><p>Use a strong, unique password for your account.</p></div>
+            <span class="status-pill">Account setting</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Two-factor authentication</strong><p>Additional verification can be added when backend authentication is configured.</p></div>
+            <span class="status-pill">Planned</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Login activity</strong><p>Session and device history requires secure backend support.</p></div>
+            <span class="status-pill">Planned</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- PRIVACY -->
+      <section class="page-section" id="page-privacy">
+        <div class="section-intro">
+          <span class="eyebrow">YOUR DATA</span>
+          <h1>Privacy Centre</h1>
+          <p>Understand how privacy controls will work in the platform.</p>
+        </div>
+
+        <article class="panel settings-list">
+          <div class="setting-row">
+            <div><strong>Personal information</strong><p>Review the information associated with your account.</p></div>
+            <span class="status-pill">Planned</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Data permissions</strong><p>Review and manage applicable data permissions.</p></div>
+            <span class="status-pill">Planned</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Privacy policy</strong><p>The final policy must be published before the platform launches.</p></div>
+            <span class="status-pill">Pending</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page-section" id="page-profile">
+        <div class="section-intro">
+          <span class="eyebrow">YOUR ACCOUNT</span>
+          <h1>My Profile</h1>
+          <p>View your account information.</p>
+        </div>
+
+        <article class="panel profile-panel">
+          <div class="profile-large-avatar" id="profileAvatar">U</div>
+          <div class="profile-fields">
+            <label for="profileName">Full name</label>
+            <input id="profileName" type="text" placeholder="Your name">
+
+            <label for="profileEmail">Email address</label>
+            <input id="profileEmail" type="email" placeholder="Your email" disabled>
+
+            <button class="primary-btn" id="saveProfile">Save changes</button>
+            <p id="profileMessage" class="form-message"></p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page-section" id="page-settings">
+        <div class="section-intro">
+          <span class="eyebrow">PREFERENCES</span>
+          <h1>Settings</h1>
+          <p>Configure your dashboard experience.</p>
+        </div>
+
+        <article class="panel settings-list">
+          <div class="setting-row">
+            <div><strong>Dashboard appearance</strong><p>Dark interface is currently enabled.</p></div>
+            <span class="status-pill">Dark mode</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Market display</strong><p>Market values are currently shown as sample figures.</p></div>
+            <span class="status-pill">Demo mode</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Language</strong><p>English</p></div>
+            <span class="status-pill">Default</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- SUPPORT -->
+      <section class="page-section" id="page-support">
+        <div class="section-intro">
+          <span class="eyebrow">WE ARE HERE TO HELP</span>
+          <h1>Help & Support</h1>
+          <p>Find answers to common questions about this demo workspace.</p>
+        </div>
+
+        <article class="panel">
+          <h3>Frequently asked questions</h3>
+
+          <details class="faq-item">
+            <summary>Are the displayed prices live?</summary>
+            <p>No. All displayed prices and portfolio figures are illustrative sample data.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I place real orders?</summary>
+            <p>No. Real order placement is not enabled in this demonstration.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I deposit or withdraw money?</summary>
+            <p>No. This dashboard does not accept, hold, transfer or withdraw customer funds.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>When will live features be available?</summary>
+            <p>Live features require the appropriate business, regulatory, provider, security and backend arrangements.</p>
+          </details>
+        </article>
+
+        <article class="panel support-form-panel">
+          <h3>Send a support message</h3>
+          <form id="supportForm">
+            <label for="supportSubject">Subject</label>
+            <input id="supportSubject" type="text" placeholder="How can we help?" required>
+
+            <label for="supportMessage">Message</label>
+            <textarea id="supportMessage" rows="4" placeholder="Write your message..." required></textarea>
+
+            <button class="primary-btn" type="submit">Submit message</button>
+            <p id="supportFeedback" class="form-message"></p>
+          </form>
+        </article>
+      </section>
+
+      <!-- ONBOARDING -->
+      <section class="page-section" id="page-onboarding">
+        <div class="section-intro">
+          <span class="eyebrow">GETTING STARTED</span>
+          <h1>Welcome to SMART INVESTING</h1>
+          <p>Learn your way around the dashboard.</p>
+        </div>
+
+        <article class="panel onboarding-steps">
+          <div class="onboarding-step"><span>01</span><div><h3>Explore markets</h3><p>Browse the available market categories and learn about different asset types.</p></div></div>
+          <div class="onboarding-step"><span>02</span><div><h3>Create a watchlist</h3><p>Save assets you want to follow in the demonstration workspace.</p></div></div>
+          <div class="onboarding-step"><span>03</span><div><h3>Review analytics</h3><p>Explore illustrative charts and portfolio breakdowns.</p></div></div>
+          <div class="onboarding-step"><span>04</span><div><h3>Manage your profile</h3><p>Review your account details and planned security controls.</p></div></div>
+        </article>
+      </section>
+
+      <!-- RELIABILITY -->
+      <section class="page-section" id="page-reliability">
+        <div class="section-intro">
+          <span class="eyebrow">PLATFORM INFORMATION</span>
+          <h1>Reliability Centre</h1>
+          <p>View the current demonstration environment status.</p>
+        </div>
+
+        <article class="panel settings-list">
+          <div class="setting-row">
+            <div><strong>Dashboard interface</strong><p>The current front-end demonstration.</p></div>
+            <span class="status-pill">Displayed</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Live market data</strong><p>No live market-data provider is connected.</p></div>
+            <span class="status-pill">Not connected</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Trading services</strong><p>Real trading services are not enabled.</p></div>
+            <span class="status-pill">Not enabled</span>
+          </div>
+          <div class="setting-row">
+            <div><strong>Payment services</strong><p>No deposit or withdrawal service is connected.</p></div>
+            <span class="status-pill">Not enabled</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- CUSTOM DASHBOARD -->
+      <section class="page-section" id="page-custom">
+        <div class="section-intro">
+          <span class="eyebrow">PERSONALISE</span>
+          <h1>Custom Dashboard</h1>
+          <p>Choose the workspace shortcuts you want to display.</p>
+        </div>
+
+        <article class="panel">
+          <h3>Dashboard preferences</h3>
+          <label class="preference-option"><input type="checkbox" checked> Portfolio overview</label>
+          <label class="preference-option"><input type="checkbox" checked> Market watch</label>
+          <label class="preference-option"><input type="checkbox" checked> Quick access</label>
+          <label class="preference-option"><input type="checkbox" checked> Market insights</label>
+          <p class="disclaimer">Personalised layout saving will be connected to your account settings in a future backend update.</p>
+        </article>
+      </section>
+
+    </div><!-- content-area -->
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+      <span>© 2026 SMART INVESTING</span>
+      <span>Every move starts with knowledge.</span>
+      <button data-page="reliability">Platform status</button>
+    </footer>
+
+  </main>
 </div>
+
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- REQUIRED LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
