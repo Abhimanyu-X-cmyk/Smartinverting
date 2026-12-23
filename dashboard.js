@@ -1,236 +1,218 @@
 
-/* =========================================
-   SMART INVESTING
-   COMPLETE DASHBOARD JAVASCRIPT
-========================================= */
 
-// 1. ELEMENTS
+document.addEventListener("DOMContentLoaded", () => {
+  const sidebar = document.querySelector(".sidebar");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.querySelectorAll(".sidebar a[href^='#']");
+  const sections = document.querySelectorAll("main section[id]");
+  const breadcrumb = document.querySelector(".breadcrumb strong");
 
-const sidebar = document.getElementById("sidebar");
-const menuToggle = document.getElementById("menuToggle");
+  // Current date
+  const dateElement = document.getElementById("currentDate");
 
+  if (dateElement) {
+    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+  }
 
-// 2. MOBILE SIDEBAR
+  // Mobile sidebar
+  function closeSidebar() {
+    if (sidebar) sidebar.classList.remove("active");
+    if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
+  }
 
-if (menuToggle && sidebar) {
+  if (menuToggle && sidebar) {
+    menuToggle.setAttribute("aria-expanded", "false");
 
-    menuToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
+    menuToggle.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const isOpen = sidebar.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     document.addEventListener("click", (event) => {
-
-        const insideSidebar = sidebar.contains(event.target);
-        const clickedMenu = menuToggle.contains(event.target);
-
-        if (
-            !insideSidebar &&
-            !clickedMenu &&
-            window.innerWidth <= 850
-        ) {
-            sidebar.classList.remove("open");
-        }
-
+      if (
+        window.innerWidth <= 900 &&
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeSidebar();
+      }
     });
 
-}
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeSidebar();
+    });
+  }
 
+  // Navigation and breadcrumb
+  function setActiveSection(sectionId) {
+    if (!sectionId) return;
 
-// 3. CURRENT DATE
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${sectionId}`;
 
-const dateElement = document.getElementById("currentDate");
+      link.classList.toggle("active", isActive);
 
-if (dateElement) {
-
-    const today = new Date();
-
-    dateElement.textContent = today.toLocaleDateString("en-IN", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric"
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
 
-}
-
-
-// 4. SIDEBAR NAVIGATION
-
-const navLinks = document.querySelectorAll(".nav-link");
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        const target = link.getAttribute("href");
-
-        if (!target || !target.startsWith("#")) return;
-
-        navLinks.forEach(item => {
-            item.classList.remove("active");
-        });
-
-        link.classList.add("active");
-
-        if (sidebar) {
-            sidebar.classList.remove("open");
-        }
-
-    });
-
-});
-
-
-// 5. PROFILE FORM
-
-const profileForm = document.getElementById("profileForm");
-
-const profileName = document.getElementById("profileName");
-const profilePhone = document.getElementById("profilePhone");
-const profileCountry = document.getElementById("profileCountry");
-
-const profileDisplayName =
-    document.getElementById("profileDisplayName");
-
-const profileAvatar =
-    document.getElementById("profileAvatar");
-
-const topbarName =
-    document.getElementById("topbarName");
-
-const topbarAvatar =
-    document.getElementById("topbarAvatar");
-
-const profileMessage =
-    document.getElementById("profileMessage");
-
-
-// Update displayed name while typing
-
-if (profileName) {
-
-    profileName.addEventListener("input", () => {
-
-        const name = profileName.value.trim();
-        const displayName = name || "User Account";
-        const initial = name ? name.charAt(0).toUpperCase() : "U";
-
-        if (profileDisplayName) {
-            profileDisplayName.textContent = displayName;
-        }
-
-        if (topbarName) {
-            topbarName.textContent = displayName;
-        }
-
-        if (profileAvatar) {
-            profileAvatar.textContent = initial;
-        }
-
-        if (topbarAvatar) {
-            topbarAvatar.textContent = initial;
-        }
-
-    });
-
-}
-
-
-// Handle profile submission
-
-if (profileForm) {
-
-    profileForm.addEventListener("submit", (event) => {
-
-        event.preventDefault();
-
-        const name = profileName.value.trim();
-        const phone = profilePhone.value.trim();
-        const country = profileCountry.value;
-
-        if (name.length < 2) {
-
-            profileMessage.textContent =
-                "Please enter a valid name.";
-
-            profileMessage.style.color = "#ff8585";
-
-            return;
-        }
-
-        if (phone && !/^[+0-9()\-\s]{7,20}$/.test(phone)) {
-
-            profileMessage.textContent =
-                "Please check your phone number.";
-
-            profileMessage.style.color = "#ff8585";
-
-            return;
-        }
-
-        const profilePreview = {
-            name: name,
-            phone: phone,
-            country: country
-        };
-
-        console.log("Profile preview:", profilePreview);
-
-        profileMessage.textContent =
-            "Preview updated. Database connection is pending.";
-
-        profileMessage.style.color = "#8ce8b0";
-
-    });
-
-}
-
-
-// 6. LOGOUT BUTTON
-
-const logoutBtn = document.getElementById("logoutBtn");
-
-if (logoutBtn) {
-
-    logoutBtn.addEventListener("click", (event) => {
-
-        event.preventDefault();
-
-        alert(
-            "Authentication is not connected yet. " +
-            "Real logout will be enabled after backend integration."
-        );
-
-    });
-
-}
-
-
-// 7. NOTIFICATION BUTTON
-
-const notificationButton =
-    document.querySelector(".icon-button");
-
-if (notificationButton) {
-
-    notificationButton.addEventListener("click", () => {
-
-        alert(
-            "Notifications will be available after notification integration."
-        );
-
-    });
-
-}
-
-
-// 8. DASHBOARD INITIALIZATION
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    console.log(
-        "SMART INVESTING dashboard initialized successfully."
+    const activeLink = document.querySelector(
+      `.sidebar a[href="#${sectionId}"]`
     );
 
-});
+    if (breadcrumb && activeLink) {
+      breadcrumb.textContent = activeLink.textContent.trim();
+    }
+  }
 
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const sectionId = link.getAttribute("href").slice(1);
+      setActiveSection(sectionId);
+      closeSidebar();
+    });
+  });
+
+  // Support direct links such as dashboard.html#profile
+  function handleHashChange() {
+    const sectionId = window.location.hash.slice(1);
+
+    if (sectionId && document.getElementById(sectionId)) {
+      setActiveSection(sectionId);
+
+      const target = document.getElementById(sectionId);
+
+      setTimeout(() => {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 100);
+    }
+  }
+
+  handleHashChange();
+  window.addEventListener("hashchange", handleHashChange);
+
+  // Update active navigation while scrolling
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (visibleSections.length) {
+          setActiveSection(visibleSections[0].target.id);
+        }
+      },
+      {
+        root: null,
+        rootMargin: "-15% 0px -65% 0px",
+        threshold: [0, 0.1, 0.25, 0.5]
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  // Profile preview
+  const profileForm = document.getElementById("profileForm");
+  const profileName = document.getElementById("profileName");
+  const profilePhone = document.getElementById("profilePhone");
+  const profileCountry = document.getElementById("profileCountry");
+
+  const profileDisplayName = document.getElementById("profileDisplayName");
+  const profileAvatar = document.getElementById("profileAvatar");
+  const topbarName = document.getElementById("topbarName");
+  const topbarAvatar = document.getElementById("topbarAvatar");
+  const profileMessage = document.getElementById("profileMessage");
+
+  function updateProfilePreview() {
+    const name = profileName?.value.trim() || "Investor";
+    const initial = name.charAt(0).toUpperCase();
+
+    if (profileDisplayName) {
+      profileDisplayName.textContent = name;
+    }
+
+    if (topbarName) {
+      topbarName.textContent = name;
+    }
+
+    if (profileAvatar) {
+      profileAvatar.textContent = initial;
+    }
+
+    if (topbarAvatar) {
+      topbarAvatar.textContent = initial;
+    }
+  }
+
+  if (profileName) {
+    profileName.addEventListener("input", updateProfilePreview);
+  }
+
+  if (profileForm) {
+    profileForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      updateProfilePreview();
+
+      if (profileMessage) {
+        profileMessage.textContent =
+          "Preview updated. Connect a secure backend to save profile changes permanently.";
+      }
+    });
+  }
+
+  // Keep profile fields available for future backend integration
+  [profilePhone, profileCountry].forEach((field) => {
+    if (field) {
+      field.addEventListener("input", () => {
+        if (profileMessage) {
+          profileMessage.textContent =
+            "Changes are currently a preview and are not saved permanently.";
+        }
+      });
+    }
+  });
+
+  // Notifications
+  const notificationButton = document.querySelector(".icon-button");
+
+  if (notificationButton) {
+    notificationButton.addEventListener("click", () => {
+      alert("You have no new notifications.");
+    });
+  }
+
+  // Logout
+  const logoutButton = document.getElementById("logoutBtn");
+
+  if (logoutButton) {
+    logoutButton.addEventListener("click", () => {
+      const confirmLogout = confirm("Are you sure you want to log out?");
+
+      if (confirmLogout) {
+        window.location.href = "index.html";
+      }
+    });
+  }
+
+  updateProfilePreview();
+});
